@@ -1,0 +1,1 @@
+D:\DATA\Cocos2dx\Archive_20-03-2023\cocos2d\cocos\platform\android\libcocos2dx\build\intermediates\cxx\RelWithDebInfo\4d2i735x\obj\armeabi-v7a

@@ -1,0 +1,1 @@
+D:\DATA\Cocos2dx\Archive_20-03-2023\cocos2d\cocos\platform\android\libcocos2dx\src\main\cpp\CMakeLists.txt

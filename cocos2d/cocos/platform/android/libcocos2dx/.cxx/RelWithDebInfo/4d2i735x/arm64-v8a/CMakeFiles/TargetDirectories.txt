@@ -1,0 +1,3 @@
+D:/DATA/Cocos2dx/Archive_20-03-2023/cocos2d/cocos/platform/android/libcocos2dx/.cxx/RelWithDebInfo/4d2i735x/arm64-v8a/CMakeFiles/libcocos2dx.dir
+D:/DATA/Cocos2dx/Archive_20-03-2023/cocos2d/cocos/platform/android/libcocos2dx/.cxx/RelWithDebInfo/4d2i735x/arm64-v8a/CMakeFiles/edit_cache.dir
+D:/DATA/Cocos2dx/Archive_20-03-2023/cocos2d/cocos/platform/android/libcocos2dx/.cxx/RelWithDebInfo/4d2i735x/arm64-v8a/CMakeFiles/rebuild_cache.dir

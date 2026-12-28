@@ -1,0 +1,3 @@
+/Users/admin/Desktop/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/.cxx/Debug/663w6b1t/x86/CMakeFiles/libcocos2dx.dir
+/Users/admin/Desktop/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/.cxx/Debug/663w6b1t/x86/CMakeFiles/edit_cache.dir
+/Users/admin/Desktop/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/.cxx/Debug/663w6b1t/x86/CMakeFiles/rebuild_cache.dir

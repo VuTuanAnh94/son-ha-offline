@@ -1,0 +1,28 @@
+# Bảo mật khóa ký ứng dụng Android (Rất quan trọng)
+*.jks
+*.keystore
+*pass key*.txt
+
+# Thư mục tạm & File biên dịch Android / Gradle / CMake
+proj.android/app/build/
+proj.android/build/
+proj.android/.gradle/
+proj.android/app/.cxx/
+proj.android/local.properties
+bin/
+obj/
+libs/
+*.apk
+*.aab
+
+# Tài nguyên nén nặng (Tránh lỗi giới hạn 100MB của GitHub)
+*.pak
+*.zip
+*.rar
+*.7z
+
+# Cấu hình IDE cá nhân & Hệ điều hành
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

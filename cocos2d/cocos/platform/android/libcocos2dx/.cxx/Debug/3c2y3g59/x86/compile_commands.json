@@ -1,0 +1,7 @@
+[
+{
+  "directory": "D:/DATA/Cocos2dx/Archive_20-03-2023/cocos2d/cocos/platform/android/libcocos2dx/.cxx/Debug/3c2y3g59/x86",
+  "command": "C:\\Users\\quockhanh\\AppData\\Local\\Android\\Sdk\\ndk\\23.1.7779620\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android28 --sysroot=C:/Users/crush/AppData/Local/Android/Sdk/ndk/23.1.7779620/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dlibcocos2dx_EXPORTS -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fexceptions -frtti -stdlib=libc++ -g  -fno-limit-debug-info -fPIC -o CMakeFiles\\libcocos2dx.dir\\libcocos2dx.cpp.o -c D:\\DATA\\Cocos2dx\\Archive_20-03-2023\\cocos2d\\cocos\\platform\\android\\libcocos2dx\\src\\main\\cpp\\libcocos2dx.cpp",
+  "file": "D:\\DATA\\Cocos2dx\\Archive_20-03-2023\\cocos2d\\cocos\\platform\\android\\libcocos2dx\\src\\main\\cpp\\libcocos2dx.cpp"
+}
+]

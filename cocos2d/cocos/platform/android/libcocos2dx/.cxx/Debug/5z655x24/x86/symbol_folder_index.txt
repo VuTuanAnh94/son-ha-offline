@@ -1,0 +1,1 @@
+D:\DATA\Cocos2dx\projectdebug\cocos2d\cocos\platform\android\libcocos2dx\build\intermediates\cxx\Debug\5z655x24\obj\x86

@@ -1,0 +1,15 @@
+# ninja log v5
+0	45	1679277403830957858	CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o	f155563161114187
+46	129	1679277403910937445	/Users/admin/Desktop/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/RelWithDebInfo/6w1c3a4f/obj/armeabi-v7a/liblibcocos2dx.so	150bcaf06e8d85fa
+0	16	0	clean	b017576d995a88c1
+0	70	1679280213316991282	CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o	f155563161114187
+71	154	1679280213397862730	/Users/admin/Desktop/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/RelWithDebInfo/6w1c3a4f/obj/armeabi-v7a/liblibcocos2dx.so	150bcaf06e8d85fa
+0	17	0	clean	b017576d995a88c1
+0	16	0	clean	b017576d995a88c1
+0	47	1679281499761634171	CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o	f155563161114187
+47	117	1679281499828900359	/Users/admin/Desktop/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/RelWithDebInfo/6w1c3a4f/obj/armeabi-v7a/liblibcocos2dx.so	150bcaf06e8d85fa
+1	14	0	clean	b017576d995a88c1
+0	14	0	clean	b017576d995a88c1
+0	7	0	clean	b017576d995a88c1
+0	12	0	clean	b017576d995a88c1
+0	12	0	clean	b017576d995a88c1

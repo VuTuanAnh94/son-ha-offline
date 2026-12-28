@@ -1,0 +1,32 @@
+client
+fix: lỗi không nhặt đc item vàng khi đưa lên máy thật ok
+Add: thêm nhạc nền âm thanh khi vào game và các thành thị ok
+Add: chát mật: hiển thị bên ngoài khung giao tiếp ok
+Fix: icon kênh chát chuẩn pc 
+Fix: chát bang: ok
+Fix: chát môn phái: ok
+Fix: chát nhóm: ok
+Add: hiển thị chữ có viền đen dễ đọc khi đưa lên máy thật và giả lập ok
+Add: thông báo không đủ nội lực sinh lực ok
+Fix: nút di chuyển chạy liên tục không bị ngắt giữa chừng ok
+Fix: căn chỉnh lại ví khung đối thoại chữ vị trí giữa không chạy ra khỏi khung.
+
+chưa fix: 
+Shop kỳ trân các bị lệch khung hình khi nhấn vào item xem thông tin hình ảnh.
+tính năng:
+Bang hội lỗi chưa hiển thị thông tin bang tất cả các bang khác.
+Xem thông tin top thế giới chưa hiển thị.
+
+tính năng còn thiếu:
+khung thông tin nhân vật thiếu hiển thị ngũ hành trang bị kích hoạt thuộc tính ẩn.
+
+
+
+
+
+Server 
+Fix: văng client văng khi đối thoại npc dã tẩu và 1 số npc khác
+Add: Hàm DropRate load từ script rơi vật phẩm dưới đất tính tỷ lệ may mắn
+Add: Hàm OnRevive phục sinh npc hỗ trợ nhiều tính năng như add boss sat thủ và boss vàng
+Fix: những nơi đã đi qua hiển thị tiếng việt
+

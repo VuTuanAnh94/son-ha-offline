@@ -1,0 +1,32 @@
+Build Archive
+Vào menu Xcode > Product > Archive
+Xcode sẽ build và chuyển bạn đến Organizer window
+⚠️ Nếu Archive bị xám (không nhấn được), bạn cần chọn Generic iOS Device / Any iOS Device (arm64) ở thanh thiết bị trước.
+
+cd /Users/jxmobile/Downloads/Mac_OSX/cocos2d/external/iconv/libiconv-1.17 prebuilt/ios/libiconv.a
+
+
+cd /Users/jxmobile/Downloads/ bằng teminal
+mkdir -p Payload //tạo thư mục Payload
+click phải vào file build chọn finder
+coopy file vừa build Archive
+sau đó chạy lệnh bên dưới lưu ý cập nhật ngày giờ để đóng gói
+cp -R ~/Downloads/"HoiUcTruyenKy 2025-11-19, 6.53 PM.xcarchive"/Products/Applications/*.app ~/Downloads/Payload/
+//lenh zip ok
+zip -r HUTK-0.4.ipa Payload
+
+-lfmodL_iphonesimulator
+
+
+
+
+cach ky file 
+tim ung dung Keychain Access  nhan phim windown+space
+
+
+lenh tao file.sh 
+touch generate_appicon.sh
+open -e generate_appicon.sh
+
+
+

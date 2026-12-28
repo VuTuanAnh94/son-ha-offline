@@ -1,0 +1,1 @@
+/Users/admin/Desktop/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/Debug/33se1h1d/obj/arm64-v8a

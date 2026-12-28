@@ -1,0 +1,7 @@
+[
+{
+  "directory": "/Users/admin/Desktop/Khanh/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/.cxx/Debug/4t2w4f6a/armeabi-v7a",
+  "command": "/Users/admin/Library/Android/sdk/ndk/23.1.7779620/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=armv7-none-linux-androideabi28 --sysroot=/Users/admin/Library/Android/sdk/ndk/23.1.7779620/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -Dlibcocos2dx_EXPORTS -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -march=armv7-a -mthumb -Wformat -Werror=format-security -fexceptions -frtti -stdlib=libc++ -g  -fno-limit-debug-info -fPIC -o CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o -c /Users/admin/Desktop/Khanh/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/src/main/cpp/libcocos2dx.cpp",
+  "file": "/Users/admin/Desktop/Khanh/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/src/main/cpp/libcocos2dx.cpp"
+}
+]

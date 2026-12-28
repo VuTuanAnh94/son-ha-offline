@@ -1,0 +1,60 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.6.0"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "libcocos2dx",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "libcocos2dx::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-libcocos2dx-Debug-661d8b14524e0e6cd3c0.json",
+					"name" : "libcocos2dx",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "D:/DATA/Cocos2dx/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/.cxx/Debug/281v4h6f/x86_64",
+		"source" : "D:/DATA/Cocos2dx/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/src/main/cpp"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

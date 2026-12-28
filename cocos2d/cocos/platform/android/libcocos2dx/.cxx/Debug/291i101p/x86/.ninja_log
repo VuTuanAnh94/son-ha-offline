@@ -1,0 +1,13 @@
+# ninja log v5
+1	82	7003415862370540	CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o	8ae049fac1af840c
+83	213	7003415863682739	D:/DATA/Cocos2dx/GameMobile/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/Debug/291i101p/obj/x86/liblibcocos2dx.so	591277777dd1298c
+0	10	0	clean	fe420db3890a9dff
+0	162	7003723294511204	CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o	8ae049fac1af840c
+162	575	7003723298013567	D:/DATA/Cocos2dx/GameMobile/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/Debug/291i101p/obj/x86/liblibcocos2dx.so	591277777dd1298c
+0	10	0	clean	fe420db3890a9dff
+0	8	0	clean	fe420db3890a9dff
+1	577	7004210946826956	CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o	8ae049fac1af840c
+577	954	7004210950946252	D:/DATA/Cocos2dx/GameMobile/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/Debug/291i101p/obj/x86/liblibcocos2dx.so	591277777dd1298c
+0	8	0	clean	fe420db3890a9dff
+0	716	7004706873160808	CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o	8ae049fac1af840c
+717	1538	7004706881254002	D:/DATA/Cocos2dx/GameMobile/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/Debug/291i101p/obj/x86/liblibcocos2dx.so	591277777dd1298c

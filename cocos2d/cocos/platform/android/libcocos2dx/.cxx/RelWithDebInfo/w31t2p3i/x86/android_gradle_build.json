@@ -1,0 +1,40 @@
+{
+  "buildFiles": [
+    "D:\\DATA\\Cocos2dx\\projectdebug\\cocos2d\\cocos\\platform\\android\\libcocos2dx\\src\\main\\cpp\\CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "C:\\Users\\quockhanh\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+      "-C",
+      "D:\\DATA\\Cocos2dx\\projectdebug\\cocos2d\\cocos\\platform\\android\\libcocos2dx\\.cxx\\RelWithDebInfo\\w31t2p3i\\x86",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "C:\\Users\\quockhanh\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+    "-C",
+    "D:\\DATA\\Cocos2dx\\projectdebug\\cocos2d\\cocos\\platform\\android\\libcocos2dx\\.cxx\\RelWithDebInfo\\w31t2p3i\\x86",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "libcocos2dx::@6890427a1f51a3e7e1df": {
+      "toolchain": "toolchain",
+      "abi": "x86",
+      "artifactName": "libcocos2dx",
+      "output": "D:\\DATA\\Cocos2dx\\projectdebug\\cocos2d\\cocos\\platform\\android\\libcocos2dx\\build\\intermediates\\cxx\\RelWithDebInfo\\w31t2p3i\\obj\\x86\\liblibcocos2dx.so",
+      "runtimeFiles": [
+        "C:\\Users\\quockhanh\\AppData\\Local\\Android\\Sdk\\ndk\\25.1.8937393\\toolchains\\llvm\\prebuilt\\windows-x86_64\\sysroot\\usr\\lib\\i686-linux-android\\28\\liblog.so"
+      ]
+    }
+  },
+  "toolchains": {
+    "toolchain": {
+      "cCompilerExecutable": "C:\\Users\\quockhanh\\AppData\\Local\\Android\\Sdk\\ndk\\25.1.8937393\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe",
+      "cppCompilerExecutable": "C:\\Users\\quockhanh\\AppData\\Local\\Android\\Sdk\\ndk\\25.1.8937393\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe"
+    }
+  },
+  "cFileExtensions": [],
+  "cppFileExtensions": [
+    "cpp"
+  ]
+}

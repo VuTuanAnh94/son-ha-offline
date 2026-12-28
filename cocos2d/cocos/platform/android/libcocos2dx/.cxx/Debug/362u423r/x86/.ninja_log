@@ -1,0 +1,26 @@
+# ninja log v5
+0	15	0	clean	fe420db3890a9dff
+0	7	0	clean	fe420db3890a9dff
+0	46	7006370888495976	CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o	769fd1648899bd7e
+47	170	7006370889730764	D:/DATA/Cocos2dx/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/Debug/362u423r/obj/x86/liblibcocos2dx.so	d3d085c8373eb54c
+0	10	0	clean	fe420db3890a9dff
+0	8	0	clean	fe420db3890a9dff
+1	383	7006392428966023	CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o	769fd1648899bd7e
+385	1050	7006392435917950	D:/DATA/Cocos2dx/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/Debug/362u423r/obj/x86/liblibcocos2dx.so	d3d085c8373eb54c
+0	10	0	clean	fe420db3890a9dff
+0	9	0	clean	fe420db3890a9dff
+0	10	0	clean	fe420db3890a9dff
+0	9	0	clean	fe420db3890a9dff
+0	16	0	clean	fe420db3890a9dff
+0	61	7006425007363582	CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o	769fd1648899bd7e
+61	180	7006425008587001	D:/DATA/Cocos2dx/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/Debug/362u423r/obj/x86/liblibcocos2dx.so	d3d085c8373eb54c
+0	8	0	clean	fe420db3890a9dff
+1	48	7006442989791875	CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o	769fd1648899bd7e
+48	151	7006442990749884	D:/DATA/Cocos2dx/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/Debug/362u423r/obj/x86/liblibcocos2dx.so	d3d085c8373eb54c
+0	11	0	clean	fe420db3890a9dff
+0	8	0	clean	fe420db3890a9dff
+1	34	7006460407880961	CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o	769fd1648899bd7e
+35	117	7006460408771320	D:/DATA/Cocos2dx/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/Debug/362u423r/obj/x86/liblibcocos2dx.so	d3d085c8373eb54c
+1	8	0	clean	fe420db3890a9dff
+1	42	7006541633708986	CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o	769fd1648899bd7e
+42	127	7006541634563270	D:/DATA/Cocos2dx/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/Debug/362u423r/obj/x86/liblibcocos2dx.so	d3d085c8373eb54c

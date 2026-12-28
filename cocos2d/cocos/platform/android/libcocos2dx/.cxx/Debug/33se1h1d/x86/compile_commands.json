@@ -1,0 +1,7 @@
+[
+{
+  "directory": "/Users/admin/Desktop/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/.cxx/Debug/33se1h1d/x86",
+  "command": "/Users/admin/Library/Android/sdk/ndk/25.2.9519653/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=i686-none-linux-android28 --sysroot=/Users/admin/Library/Android/sdk/ndk/25.2.9519653/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -Dlibcocos2dx_EXPORTS -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -o CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o -c /Users/admin/Desktop/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/src/main/cpp/libcocos2dx.cpp",
+  "file": "/Users/admin/Desktop/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/src/main/cpp/libcocos2dx.cpp"
+}
+]

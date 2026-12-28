@@ -1,0 +1,29 @@
+{
+  "buildFiles": [
+    "D:\\DATA\\Cocos2dx\\GameMobile\\cocos2d\\cocos\\platform\\android\\libcocos2dx\\src\\main\\cpp\\CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "C:\\Users\\quockhanh\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+      "-C",
+      "D:\\DATA\\Cocos2dx\\GameMobile\\cocos2d\\cocos\\platform\\android\\libcocos2dx\\.cxx\\Debug\\291i101p\\x86",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "C:\\Users\\quockhanh\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+    "-C",
+    "D:\\DATA\\Cocos2dx\\GameMobile\\cocos2d\\cocos\\platform\\android\\libcocos2dx\\.cxx\\Debug\\291i101p\\x86",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "libcocos2dx::@6890427a1f51a3e7e1df": {
+      "artifactName": "libcocos2dx",
+      "abi": "x86",
+      "output": "D:\\DATA\\Cocos2dx\\GameMobile\\cocos2d\\cocos\\platform\\android\\libcocos2dx\\build\\intermediates\\cxx\\Debug\\291i101p\\obj\\x86\\liblibcocos2dx.so",
+      "runtimeFiles": [
+        "C:\\Users\\quockhanh\\AppData\\Local\\Android\\Sdk\\ndk\\25.1.8937393\\toolchains\\llvm\\prebuilt\\windows-x86_64\\sysroot\\usr\\lib\\i686-linux-android\\19\\liblog.so"
+      ]
+    }
+  }
+}

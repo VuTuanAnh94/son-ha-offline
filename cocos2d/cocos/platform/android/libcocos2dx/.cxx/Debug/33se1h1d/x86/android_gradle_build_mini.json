@@ -1,0 +1,27 @@
+{
+  "buildFiles": [
+    "/Users/admin/Desktop/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/src/main/cpp/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/Users/admin/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/Users/admin/Desktop/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/.cxx/Debug/33se1h1d/x86",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/Users/admin/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/Users/admin/Desktop/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/.cxx/Debug/33se1h1d/x86",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "libcocos2dx::@6890427a1f51a3e7e1df": {
+      "artifactName": "libcocos2dx",
+      "abi": "x86",
+      "output": "/Users/admin/Desktop/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/Debug/33se1h1d/obj/x86/liblibcocos2dx.so",
+      "runtimeFiles": []
+    }
+  }
+}

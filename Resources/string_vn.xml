@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+    "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+    <dict>
+        <key>CLIENT_UI_SK_LEVEL</key>
+        <string>Đẳng cấp hiện tại:</string>
+        <key>CLIENT_UI_SK_NEXTLEVEL</key>
+        <string>Đẳng cấp tiếp theo:</string>
+        <key>CLIENT_UI_SK_LIMIT</key>
+        <string>Hạn chế vũ khí:</string>
+        <key>CLIENT_UI_SK_COST_NEILI</key>
+        <string>Tiêu hao nội lực:</string>
+        <key>CLIENT_UI_SK_COST_TILI</key>
+        <string>Tiêu hao thể lực:</string>
+        <key>CLIENT_UI_SK_COST_LIFE</key>
+        <string>Tiêu hao sinh lực:</string>
+        <key>CLIENT_UI_SK_ATTACKRAND</key>
+        <string>Phạm vi hiệu quả:</string>
+        <key>CLIENT_UI_SK_NOHORSE</key>
+        <string>Trong lúc cưỡi ngựa không thể thi triển</string>
+        <key>CLIENT_UI_SK_HORSE</key>
+        <string>Chỉ được thi triển khi cưỡi ngựa</string>
+
+        <key>CLIENT_UI_SK_ONE</key>
+        <string>Tầng 1:</string>
+        <key>CLIENT_UI_SK_TWO</key>
+        <string>Tầng 2:</string>
+        <key>CLIENT_UI_SK_THREE</key>
+        <string>Tầng 3:</string>
+        <key>CLIENT_UI_SK_FOUR</key>
+        <string>Tầng 4:</string>
+
+        <key>CLIENT_UI_SK_NEED</key>
+        <string>Đặc điểm kỹ năng: cần đạt tỷ lệ</string>
+        <key>CLIENT_UI_SK_EXP</key>
+        <string>Mức độ luyện:</string>
+
+        <key>CLIENT_UI_SK_ENC</key>
+        <string>Hỗ trợ từ các kỹ năng khác:</string>
+
+        <key>CLIENT_UI_SK_NULL</key>
+        <string>Tấn công bằng tay không</string>
+
+        <key>CLIENT_UI_SK_METAL</key>
+        <string>Kim</string>
+        <key>CLIENT_UI_SK_MOOD</key>
+        <string>Mộc</string>
+        <key>CLIENT_UI_SK_WATER</key>
+        <string>Thủy</string>
+        <key>CLIENT_UI_SK_FIRE</key>
+        <string>Hỏa</string>
+        <key>CLIENT_UI_SK_EARTH</key>
+        <string>Thổ</string>
+
+        <key>CLIENT_UI_ITEM_NULL</key>
+        <string>Chưa khảm nạn</string>
+        <key>CLIENT_UI_ITEM_FOREVER</key>
+        <string>Không thể phá huỷ</string>
+        <key>CLIENT_UI_ITEM_COUNT</key>
+        <string>Thời gian còn lại:</string>
+        <key>CLIENT_UI_ITEM_NEEDFIX</key>
+        <string>Độ bền (Yêu cầu sửa chữa):</string>
+        <key>CLIENT_UI_ITEM_LIFE</key>
+        <string>Độ bền:</string>
+
+        <key>CLIENT_UI_ITEM_SHUXING</key>
+        <string>Thuộc tính khảm:</string>
+        <key>CLIENT_UI_ITEM_POS_X</key>
+        <string>Vị trí khảm:</string>
+
+        <key>CLIENT_UI_SEX_METAL</key>
+        <string>Thuộc tính ngũ hành: <![CDATA[<c=metal>Kim<c>]]></string>
+        <key>CLIENT_UI_SEX_WOOD</key>
+        <string>Thuộc tính ngũ hành: <![CDATA[<c=wood>Mộc<c>]]></string>
+        <key>CLIENT_UI_SEX_WATER</key>
+        <string>Thuộc tính ngũ hành: <![CDATA[<c=water>Thủy<c>]]></string>
+        <key>CLIENT_UI_SEX_FIRE</key>
+        <string>Thuộc tính ngũ hành: <![CDATA[<c=fire>Hỏa<c>]]></string>
+        <key>CLIENT_UI_SEX_EARTH</key>
+        <string>Thuộc tính ngũ hành: <![CDATA[<c=earth>Thổ<c>]]></string>
+
+        <key>CLIENT_UI_BANG</key>
+        <string>CLIENT_UI_BANG</string>
+        <key>CLIENT_UI_NOBANG</key>
+        <string>CLIENT_UI_NOBANG</string>
+
+        <key>CLIENT_UI_LOCK_ITEM_1</key>
+        <string>Vật phẩm đính kèm theo nhân vật</string>
+        <key>CLIENT_UI_LOCK_ITEM_2</key>
+        <string>Vật phẩm này đã khóa bảo hiểm vĩnh viễn</string>
+        <key>CLIENT_UI_LOCK_ITEM_3</key>
+        <string>Vật phẩm này đã khóa bảo hiểm</string>
+        <key>CLIENT_UI_LOCK_ITEM_4</key>
+        <string>Thời gian mở khóa: %s</string>
+
+
+        <key>CLIENT_UI_HSD</key>
+        <string><![CDATA[<c=fire>Thời hạn sử dụng: %02d:%02d %02d-%02d-%02d<c>]]></string>
+        <key>CLIENT_UI_HSD_VP</key>
+        <string><![CDATA[<c=red>Vật phẩm đã hết hạn<c>]]></string>
+        <key>CLIENT_UI_HSD_SHOP</key>
+        <string><![CDATA[<c=fire>Thêi gian bán: %02d ngµy 00 giê 00 phót<c>]]></string>
+		
+        <key>CLIENT_UI_CAP_HT</key>
+        <string>[Cấp %d]</string>
+
+        <key>CLIENT_UI_PHAMCHAT</key>
+        <string>Phẩm chất thuộc tính: <![CDATA[<c=blue>%d<c>]]></string>
+        <key>CLIENT_UI_CONDU</key>
+        <string>Còn dư: <![CDATA[<c=red>%d<c>]]></string>
+		
+        <key>CLIENT_UI_LIMIT_ITEM</key>
+        <string>Giới hạn mang dược phẩm %d/50</string>
+		
+        <key>CLIENT_UI_CAP_ITEM</key>
+        <string>%s [cấp %d]</string>
+		
+        <key>CLIENT_UI_SUPPORT_METAL</key>
+        <string><![CDATA[<c=metal>(Kim)]]></string>
+        <key>CLIENT_UI_SUPPORT_MOOD</key>
+        <string><![CDATA[<c=wood>(Mộc)]]></string>
+        <key>CLIENT_UI_SUPPORT_WATER</key>
+        <string><![CDATA[<c=water>(Thủy)]]></string>
+        <key>CLIENT_UI_SUPPORT_FIRE</key>
+        <string><![CDATA[<c=fire>(Hỏa)]]></string>
+        <key>CLIENT_UI_SUPPORT_EARTH</key>
+        <string><![CDATA[<c=earth>(Thổ)]]></string>
+		
+        <key>CLIENT_UI_SUPPORT_0</key>   
+		<string><![CDATA[<c=cyan>Cần hệ<c>]]><![CDATA[ %s Dây chuyền và Trang phục <c>]]><![CDATA[<c=cyan>để kích hoạt thuộc tính ẩn.<c>]]></string>
+        <key>CLIENT_UI_SUPPORT_1</key>
+		<string><![CDATA[<c=cyan>Cần hệ<c>]]><![CDATA[ %s Vũ khí và Nón <c>]]><![CDATA[<c=cyan>để kích hoạt thuộc tính ẩn.<c>]]></string>
+        <key>CLIENT_UI_SUPPORT_2</key>
+		<string><![CDATA[<c=cyan>Cần hệ<c>]]><![CDATA[ %s Giày và Nhẫn trên <c>]]><![CDATA[<c=cyan>để kích hoạt thuộc tính ẩn.<c>]]></string>
+        <key>CLIENT_UI_SUPPORT_3</key>
+		<string><![CDATA[<c=cyan>Cần hệ<c>]]><![CDATA[ %s Ngọc bội và Bao tay <c>]]><![CDATA[<c=cyan>để kích hoạt thuộc tính ẩn.<c>]]></string>
+        <key>CLIENT_UI_SUPPORT_4</key>
+		<string><![CDATA[<c=cyan>Cần hệ<c>]]><![CDATA[ %s Thắt lưng và Nhẫn dưới <c>]]><![CDATA[<c=cyan>để kích hoạt thuộc tính ẩn.<c>]]></string>
+		
+        <key>CLIENT_UI_Unit_1</key>
+        <string>Phái</string>
+        <key>CLIENT_UI_Unit_2</key>
+        <string>Cấp độ</string>
+        <key>CLIENT_UI_Unit_3</key>
+        <string>lượng</string>
+        <key>CLIENT_UI_Unit_4</key>
+        <string>Xu</string>
+        <key>CLIENT_UI_Unit_5</key>
+        <string>Điểm</string>
+        <key>CLIENT_UI_Unit_6</key>
+        <string>vạn</string>
+        <key>CLIENT_UI_Unit_7</key>
+        <string>Giá niêm yết:</string>
+        <key>CLIENT_UI_Unit_8</key>
+        <string>Giá bán:</string>
+        <key>CLIENT_UI_Unit_9</key>
+        <string>Phúc duyên</string>
+        <key>CLIENT_UI_Unit_10</key>
+        <string>Danh vọng</string>
+        <key>CLIENT_UI_Unit_11</key>
+        <string>Vinh dự</string>
+        <key>CLIENT_UI_Unit_12</key>
+        <string>Tích lũy</string>
+        <key>CLIENT_UI_HAVE_EQ</key>
+        <string>[Đã trang bị]</string>
+        <key>CLIENT_UI_DE_COST_NEILI</key>
+        <string>Nội lực</string>
+        <key>CLIENT_UI_DE_COST_LIFE</key>
+        <string>Sinh lực</string>
+        <key>CLIENT_UI_DE_COST_TILI</key>
+        <string>Thể lực</string>
+        <key>CLIENT_UI_DE_COST_MONEY</key>
+        <string>Tiền vạn</string>
+
+        <key>CLIENT_UI_DYNAMIC_SHOP</key>
+        <string>Nhập số lượng</string>
+
+        <key>CLIENT_UI_DE_SEX_1</key>
+        <string>Nam</string>
+        <key>CLIENT_UI_DE_SEX_2</key>
+        <string>Nữ</string>
+
+        <key>CLIENT_UI_DE_ERROR</key>
+        <string>Sai dữ liệu</string>
+        <key>CLIENT_UI_DE_ALL</key>
+        <string>Tất cả</string>
+        <key>CLIENT_UI_DE_ADD</key>
+        <string>Tăng</string>
+        <key>CLIENT_UI_DE_DEL</key>
+        <string>Giảm</string>
+        <key>CLIENT_UI_WARNING_1</key>
+        <string>Vui lòng cho phép ứng dụng lưu trữ dữ liệu!</string>
+        <key>CLIENT_UI_WARNING_2</key>
+        <string>Mất kết nối</string>
+        <key>CLIENT_UI_WARNING_3</key>
+        <string>Mất kết nối hoặc không đúng phiên bản</string>
+        <key>CLIENT_UI_WARNING_4</key>
+        <string>Vui lòng cho phép ứng dụng truy cập tất cả tệp</string>
+        <key>CLIENT_UI_WARNING_5</key>
+        <string>Đang phát.....</string>
+
+        <key>CLIENT_UI_LOADING_15</key>
+        <string>Đang tải.....</string>
+        <key>CLIENT_UI_LOADING_12</key>
+        <string>Đang tải</string>
+        <key>CLIENT_UI_CURENT_11</key>
+        <string> Hiện tại </string>
+        <key>CLIENT_UI_TOTAL_10</key>
+        <string> Toàn bộ </string>
+        <key>CLIENT_UI_SIZECUR_1</key>
+        <string> Tiến độ tải </string>
+
+        <key>CLIENT_CROE_JINMAI_1</key>
+        <string>Vui lòng điền đầy đủ thông tin</string>
+        <key>CLIENT_CROE_JINMAI_2</key>
+        <string>Thành viên hiện tại:</string>
+        <key>CLIENT_CROE_JINMAI_3</key>
+        <string>Tài khoản hiện tại:</string>
+        <key>CLIENT_UI_MUSIC_O</key>
+        <string>Âm thanh: bật</string>
+        <key>CLIENT_UI_MUSIC_C</key>
+        <string>Âm thanh: tắt</string>
+        <key>CLIENT_UI_SK_HURT</key>
+        <string>Sát thương vật lý:</string>
+        <key>CLIENT_UI_ITEM_BROKEN</key>
+        <string>Trang bị tổn hại</string>
+        <key>CLIENT_UI_URL_DANGKY</key>
+        <string>https://jx1.g4vn.xyz</string>
+
+        <key>CLIENT_UI_PHIENBAN</key>
+        <string>4</string>
+
+        <key>CLIENT_UI_SERIAL_HEAD</key>
+        <string>Thuộc tính ngũ hành:</string>
+        <key>CLIENT_UI_SERIAL_METAL</key>
+        <string>Kim</string>
+        <key>CLIENT_UI_SERIAL_WOOD</key>
+        <string>Mộc</string>
+        <key>CLIENT_UI_SERIAL_WATER</key>
+        <string>Thuỷ</string>+
+        <key>CLIENT_UI_SERIAL_FIRE</key>
+        <string>Hoả</string>
+        <key>CLIENT_UI_SERIAL_EARTH</key>
+        <string>Thổ</string>
+
+        <!--===================== KONIS ADD =====================-->
+        <key>CLIENT_UI_AUTO_BUY_BLOOD</key>
+        <string>Lựa chọn loại hồi sinh lực</string>
+        <key>CLIENT_UI_AUTO_BUY_MANA</key>
+        <string>Lựa chọn loại hồi năng lượng</string>
+        <key>CLIENT_UI_AUTO_BUY_ANTIDOTE</key>
+        <string>Lựa chọn thuốc giải độc</string>
+
+
+        <key>CLIENT_UI_AUTO_SELF_PK</key>
+        <string>Chế độ PK</string>
+        <key>CLIENT_UI_AUTO_FOLLOW</key>
+        <string>Không thiết lập</string>
+        <!--===================== KONIS ADD =====================-->
+		
+        <key>CLIENT_UI_TOOLBAR_HANGDONG</key>
+        <string>Hang động</string>
+        <key>CLIENT_UI_TOOLBAR_HOATDONG</key>
+        <string>Hoạt động</string>
+		
+		<!--=====================TOOL BAR O GIUA=====================-->
+        <key>CLIENT_UI_TOOLBAR_NHANVAT</key>
+        <string>Nhân vật</string>
+        <key>CLIENT_UI_TOOLBAR_HANHTRANG</key>
+        <string>Hành trang</string>
+        <key>CLIENT_UI_TOOLBAR_BANBE</key>
+        <string>Bạn bè</string>
+        <key>CLIENT_UI_TOOLBAR_VOCONG</key>
+        <string>Võ công</string>
+        <key>CLIENT_UI_TOOLBAR_CAMNANG</key>
+        <string>Cẩm nang</string>
+        <key>CLIENT_UI_TOOLBAR_TODOI</key>
+        <string>Tổ đội</string>
+        <key>CLIENT_UI_TOOLBAR_BANGHOI</key>
+        <string>Bang hội</string>
+        <key>CLIENT_UI_TOOLBAR_CAIDAT</key>
+        <string>Cài đặt</string>
+		
+        <key>CLIENT_UI_TOOLBAR_GIAODICH</key>
+        <string>Giao dịch</string>
+        <key>CLIENT_UI_TOOLBAR_GIAOTIEP</key>
+        <string>Giao tiếp</string>
+        <key>CLIENT_UI_TOOLBAR_NGOI</key>
+        <string>Ngồi</string>
+        <key>CLIENT_UI_TOOLBAR_DICHAY</key>
+        <string>Đi/chạy</string>
+		
+        <key>CLIENT_UI_TK_THOIGIAN</key>
+        <string>Thời gian: %02d:%02d:%02d</string>
+        <key>CLIENT_UI_TK_TICHLUY</key>
+        <string>Tích lũy: %d</string>
+        <key>CLIENT_UI_TK_GIETNGUOI</key>
+        <string>Giết người: %d</string>
+        <key>CLIENT_UI_TK_GIETNPC</key>
+        <string>Giết NPC: %d</string>
+        <key>CLIENT_UI_TK_LIENTRAM</key>
+        <string>Liên Trảm: %d</string>
+		
+    </dict>
+</plist>

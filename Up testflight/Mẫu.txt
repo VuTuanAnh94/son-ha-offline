@@ -1,0 +1,27 @@
+Beta App Description?
+Thử Nghiệm ứng dụng quản lý nội bộ Liên Hệ TestFlight.Mobi để biết thông tin chi tiết.
+
+
+
+
+
+
+
+Review Notes?
+This is a beta build of Tan Kiem Hiep, an online game.
+
+The app requires an internet connection to function.
+
+The app also requires permission to write to device storage for saving game data.
+
+No login credentials are needed; you can play as a guest.
+
+The game does not collect any sensitive personal information from users.
+
+License Agreement
+Apple’s Standard License Agreement
+
+
+link: Tan Kiem Hiep – Privacy Policy
+
+https://docs.google.com/document/d/1-RQNVsUGst8Tourpb_ZNUkaIqBfGQp-hlQcS9G1XPDk/edit?tab=t.0

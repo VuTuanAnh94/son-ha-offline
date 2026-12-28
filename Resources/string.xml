@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>title</key>
+	<string>美好的一天</string>
+	<key>testspr</key>
+	<string>\Spr\Ui3\登入界面\登入开始游戏按钮\登陆界面_2_开始游戏.spr</string>
+</dict>
+</plist>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CLIENT_UI_SK_LEVEL</key>
+	<string>当前等级：</string>
+	<key>CLIENT_UI_SK_NEXTLEVEL</key>
+	<string>下一等级</string>
+	<key>CLIENT_UI_SK_LIMIT</key>
+	<string>技能限制：</string>
+    <key>CLIENT_UI_SK_COST_NEILI</key>
+	<string>消耗内力：</string>
+	<key>CLIENT_UI_SK_COST_TILI</key>
+	<string>消耗体力：</string>
+	<key>CLIENT_UI_SK_COST_LIFE</key>
+	<string>消耗生命：</string>
+	<key>CLIENT_UI_SK_ATTACKRAND</key>
+	<string>攻击范围：</string>
+	<key>CLIENT_UI_SK_NOHORSE</key>
+	<string>骑马不能使用该技能</string>
+	<key>CLIENT_UI_SK_HORSE</key>
+	<string>骑马才能使用该技能</string>
+	
+	<key>CLIENT_UI_SK_ONE</key>
+	<string>第一式：</string>
+	<key>CLIENT_UI_SK_TWO</key>
+	<string>第二式：</string>
+	<key>CLIENT_UI_SK_THREE</key>
+	<string>第三式：</string>
+	<key>CLIENT_UI_SK_FOUR</key>
+	<string>第四式：</string>
+	
+   <key>CLIENT_UI_SK_NEED</key>
+	<string>技能特性：需要命中率</string>
+	 <key>CLIENT_UI_SK_EXP</key>
+	<string>当前熟练度：</string>
+	
+	 <key>CLIENT_UI_SK_ENC</key>
+	<string>受技能加成：</string>
+	
+	 <key>CLIENT_UI_SK_NULL</key>
+	<string>空手普通攻击</string>
+	
+	 <key>CLIENT_UI_SK_METAL</key>
+	<string>金</string>
+	 <key>CLIENT_UI_SK_MOOD</key>
+	<string>木</string>
+	 <key>CLIENT_UI_SK_WATER</key>
+	<string>水</string>
+	 <key>CLIENT_UI_SK_FIRE</key>
+	<string>火</string>
+	 <key>CLIENT_UI_SK_EARTH</key>
+	<string>土</string>
+
+	<key>CLIENT_UI_ITEM_NULL</key>
+	<string>未镶嵌</string>
+	<key>CLIENT_UI_ITEM_FOREVER</key>
+	<string>永不磨损</string>
+	<key>CLIENT_UI_ITEM_COUNT</key>
+	<string>剩余使用次数：</string>
+    <key>CLIENT_UI_ITEM_NEEDFIX</key>
+	<string>耐久度(需要修理)：</string>
+	<key>CLIENT_UI_ITEM_LIFE</key>
+	<string>耐久度：</string>
+	
+	<key>CLIENT_UI_ITEM_SHUXING</key>
+	<string>镶嵌属性:</string>
+	<key>CLIENT_UI_ITEM_POS_X</key>
+	<string>镶嵌位置:</string>
+	
+	<key>CLIENT_UI_SEX_METAL</key>
+	<string>五行属性：金</string>
+	<key>CLIENT_UI_SEX_WOOD</key>
+	<string>五行属性：木</string>
+	<key>CLIENT_UI_SEX_WATER</key>
+	<string>五行属性：水</string>
+	<key>CLIENT_UI_SEX_FIRE</key>
+	<string>五行属性：火</string>
+	<key>CLIENT_UI_SEX_EARTH</key>
+	<string>五行属性：土</string>
+	
+	<key>CLIENT_UI_BANG</key>
+	<string>该物品已经绑定</string>
+	<key>CLIENT_UI_NOBANG</key>
+	<string>该物品还未绑定</string>
+	
+	<key>CLIENT_UI_LOCK_0</key>
+	<string>该装备已被锁魂：</string>
+	<key>CLIENT_UI_LOCK_1</key>
+	<string>该物品已被锁魂：</string>
+
+	<key>CLIENT_UI_Unit_1</key>
+	<string>等级</string>
+	<key>CLIENT_UI_Unit_2</key>
+	<string>级</string>
+	<key>CLIENT_UI_Unit_3</key>
+	<string>两</string>
+	<key>CLIENT_UI_Unit_4</key>
+	<string>金</string>
+	<key>CLIENT_UI_Unit_5</key>
+	<string>点</string>
+	<key>CLIENT_UI_Unit_6</key>
+	<string>万</string>
+	<key>CLIENT_UI_Unit_7</key>
+	<string>标价：</string>
+	<key>CLIENT_UI_Unit_8</key>
+	<string>价值：</string>
+	<key>CLIENT_UI_HAVE_EQ</key>
+	<string>【已经装备】</string>
+	 <key>CLIENT_UI_DE_COST_NEILI</key>
+	 <string>内力</string>
+	 <key>CLIENT_UI_DE_COST_LIFE</key>
+	 <string>生命</string>
+	 <key>CLIENT_UI_DE_COST_TILI</key>
+	 <string>体力</string>
+	 <key>CLIENT_UI_DE_COST_MONEY</key>
+	 <string>银两</string>
+	 
+	 <key>CLIENT_UI_DE_SEX_1</key>
+	 <string>男性</string>
+	 <key>CLIENT_UI_DE_SEX_2</key>
+	 <string>女性</string>
+	 
+	  <key>CLIENT_UI_DE_ERROR</key>
+	 <string>数据有误</string>
+	 <key>CLIENT_UI_DE_ALL</key>
+	 <string>所有</string>
+	  <key>CLIENT_UI_DE_ADD</key>
+	 <string>增加</string>
+	 <key>CLIENT_UI_DE_DEL</key>
+	 <string>减少</string>
+	 <key>CLIENT_UI_WARNING_1</key>
+	 <string>请开启APP的[储存]权限！\n并信任本APP!</string>
+	 <key>CLIENT_UI_WARNING_2</key>
+	 <string>网络障碍</string>
+	 <key>CLIENT_UI_WARNING_3</key>
+	 <string> 网络障碍或补丁不存在</string>
+	  <key>CLIENT_UI_WARNING_4</key>
+	 <string> 补丁丢失</string>
+	 <key>CLIENT_UI_WARNING_5</key>
+	 <string> 释放音效文件.....</string>
+	 
+	 <key>CLIENT_CROE_JINMAI_1</key>
+	 <string>请完成上一分支冲穴</string>
+	 <key>CLIENT_CROE_JINMAI_2</key>
+	 <string>当前兵甲:</string>
+	 <key>CLIENT_CROE_JINMAI_3</key>
+	 <string>当前真元:</string>
+	 <key>CLIENT_UI_MUSIC_O</key>
+	 <string>声音:开启</string>
+	 <key>CLIENT_UI_MUSIC_C</key>
+	 <string>声音:关闭</string>
+	 <key>CLIENT_UI_SK_HURT</key>
+	 <string>后仰概率:</string>
+</dict>
+</plist>

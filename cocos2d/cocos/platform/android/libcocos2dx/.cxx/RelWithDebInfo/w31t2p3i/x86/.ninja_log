@@ -1,0 +1,16 @@
+# ninja log v5
+0	17	0	clean	fe420db3890a9dff
+0	8	0	clean	fe420db3890a9dff
+0	8	0	clean	fe420db3890a9dff
+0	7	0	clean	fe420db3890a9dff
+0	15	0	clean	fe420db3890a9dff
+0	8	0	clean	fe420db3890a9dff
+0	16	0	clean	fe420db3890a9dff
+0	18	0	clean	fe420db3890a9dff
+0	15	0	clean	fe420db3890a9dff
+0	8	0	clean	fe420db3890a9dff
+0	13	0	clean	fe420db3890a9dff
+0	8	0	clean	fe420db3890a9dff
+0	49	7006500642804811	CMakeFiles/libcocos2dx.dir/libcocos2dx.cpp.o	a67715f7ab3bae80
+50	156	7006500643907641	D:/DATA/Cocos2dx/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/build/intermediates/cxx/RelWithDebInfo/w31t2p3i/obj/x86/liblibcocos2dx.so	2dbf998026ef15ae
+0	8	0	clean	fe420db3890a9dff

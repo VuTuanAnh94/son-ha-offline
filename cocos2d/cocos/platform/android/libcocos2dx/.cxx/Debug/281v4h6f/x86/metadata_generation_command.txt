@@ -1,0 +1,18 @@
+                        -HD:\DATA\Cocos2dx\projectdebug\cocos2d\cocos\platform\android\libcocos2dx\src\main\cpp
+-DCMAKE_SYSTEM_NAME=Android
+-DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+-DCMAKE_SYSTEM_VERSION=28
+-DANDROID_PLATFORM=android-28
+-DANDROID_ABI=x86
+-DCMAKE_ANDROID_ARCH_ABI=x86
+-DANDROID_NDK=C:\Users\crush\AppData\Local\Android\Sdk\ndk\25.2.9519653
+-DCMAKE_ANDROID_NDK=C:\Users\crush\AppData\Local\Android\Sdk\ndk\25.2.9519653
+-DCMAKE_TOOLCHAIN_FILE=C:\Users\crush\AppData\Local\Android\Sdk\ndk\25.2.9519653\build\cmake\android.toolchain.cmake
+-DCMAKE_MAKE_PROGRAM=C:\Users\crush\AppData\Local\Android\Sdk\cmake\3.22.1\bin\ninja.exe
+-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=D:\DATA\Cocos2dx\projectdebug\cocos2d\cocos\platform\android\libcocos2dx\build\intermediates\cxx\Debug\281v4h6f\obj\x86
+-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=D:\DATA\Cocos2dx\projectdebug\cocos2d\cocos\platform\android\libcocos2dx\build\intermediates\cxx\Debug\281v4h6f\obj\x86
+-DCMAKE_BUILD_TYPE=Debug
+-BD:\DATA\Cocos2dx\projectdebug\cocos2d\cocos\platform\android\libcocos2dx\.cxx\Debug\281v4h6f\x86
+-GNinja
+                        Build command args: []
+                        Version: 2

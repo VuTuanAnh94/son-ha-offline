@@ -1,0 +1,304 @@
+//有按钮的　ｔａｌｋ　对话框
+//
+#include "../engine/KbugInfo.h"
+#include "../gamecore/KCore.h"
+#include "../vn/gamecore/KCoreVN.h"
+#include "../engine/CXmlStream.h"
+#include "KuiSortSkill_l.h"
+#include "../engine/Text.h"
+#include "../engine/KIniFile.h"
+#include "../gamecore/CoreShell.h"
+//#include "../engine/KPalette.h"
+#include "../engine/KCodec.h"
+#include "../engine/KCodecLzo.h"
+#include "../engine/KFile.h"
+#include "../engine/KFilePath.h"
+#include "../engine/KList.h"
+#include "../engine/KMemBase.h"
+#include "../engine/KMemClass.h"
+#include "../engine/KMemStack.h"
+#include "../engine/KNode.h"
+#include "../engine/KPakFile.h"
+#include "../engine/KStrBase.h"
+#include "../engine/KPakList.h"
+#include "../engine/XPackFile.h"
+#include "../gamecore/KSkillManager.h"
+#include "../gameui/KuiSkilldesc.h"
+//#include "../gamecore/KItem.h"
+extern iCoreShell*	g_pCoreShell;
+#include <list>
+USING_NS_CC;
+
+KuiSortSkill_l::KuiSortSkill_l()
+{
+	isOpen = false;
+	colorLayer    = NULL;
+	red           = NULL;
+	_sortCount_r  = NULL;
+	ParentNode_ItemEx = NULL;
+	sDescLayer    = NULL;
+	memset(m_Skills,0,sizeof(KUiSkillData) * SKILLTREE_MAX_SKILL_COUNT);
+	m_selMask = NULL;
+}
+
+KuiSortSkill_l::~KuiSortSkill_l()
+{
+	isOpen = false;
+	colorLayer = NULL;
+}
+
+//创建确定弹出框
+KuiSortSkill_l * KuiSortSkill_l::create(int nKind,CCObject * callbackListener,SEL_CallFuncN callfun)
+{
+	KuiSortSkill_l * popLayer = KuiSortSkill_l::create();
+	popLayer->addDialogData(nKind);
+	//设置按钮
+	popLayer->setcoloseButton(callbackListener,callfun);
+	popLayer->isOpen = true;
+	return popLayer;
+}
+
+
+//初始化
+bool KuiSortSkill_l::init()
+{
+	if ( !CCLayer::init() ){
+		return false;
+	}
+
+	visibleSize = Director::getInstance()->getVisibleSize();
+	origin = Director::getInstance()->getVisibleOrigin();
+	_pixeSize = Director::getInstance()->getWinSizeInPixels();
+	winsize = Director::getInstance()->getWinSize();
+
+	//添加模态背景
+	CCSize winSize = CCDirector::sharedDirector()->getWinSize();
+	ccColor4B color = ccc4(112,128,144,0);
+	CCLayerColor * colorLayer = CCLayerColor::create(color);//颜色层
+	colorLayer->setPosition((origin.x+visibleSize.width)/2+105,origin.y+100);
+	this->addChild(colorLayer);
+	
+	ParentNode_ItemEx = colorLayer;
+	//获得背景图片的大小
+	CCSize contentSize = colorLayer->getContentSize();
+	m_size = contentSize;
+	m_origin = colorLayer->getPosition();
+	//colorLayer->setContentSize(contentSize);//设置和窗口的大小
+	//开启触摸响应
+	this->setTouchEnabled(true);
+	this->scheduleUpdate();                   //调用函数
+	this->setTouchMode(kCCTouchesOneByOne); //禁止多点触摸
+	return true;
+}
+
+void   KuiSortSkill_l::setCurPosition(Vec2 pos)
+{
+	if (ParentNode_ItemEx)
+		ParentNode_ItemEx->setPosition(pos);
+}
+
+void KuiSortSkill_l::addDialogData(int nKind)
+{
+	if  (!g_pCoreShell || !g_GameWorld) return;
+
+	CCMenu* sortlistMenu = CCMenu::create(NULL);
+	sortlistMenu->setAnchorPoint(ccp(0,0));
+	sortlistMenu->setPosition(ccp(0,0));
+	ParentNode_ItemEx->addChild(sortlistMenu,1);
+	//if (g_pCoreShell)
+	//	g_pCoreShell->GetGameData(GDI_CHESSMENT,0,0);
+
+	memset(m_Skills,0,sizeof(KUiSkillData) * SKILLTREE_MAX_SKILL_COUNT);
+	if (g_pCoreShell)
+	   _sortCount_r	=g_pCoreShell->GetGameData(GDI_LEFT_ENABLE_SKILLS, (unsigned long)m_Skills, 0); //获取分页技能数据
+//	float offsetX,offsetY;
+	if (_sortCount_r)
+	{//开始添加 按钮
+		char nSprName[128]={0};
+		int m_nWidth,m_nHeight,nFrams;
+		CCTexture2D *bgCur = NULL;
+		SPRFRAMSINFO nSprInfo;
+		ZeroMemory(&nSprInfo,sizeof(nSprInfo));
+		float offsetSizeH=0,offsetSizeW=0;
+		CCSize nTempSize;
+		nTempSize.width =0;
+		int nColl=0;
+		float nstartPosX=0;
+		for (int i=0;i<_sortCount_r;i++)
+		{
+			if  (m_Skills[i].uId<=0 || m_Skills[i].uId>=MAX_SKILL) continue;
+			ISkill *pSkill = g_SkillManager.GetSkill(m_Skills[i].uId,1);
+			if (pSkill)
+			{//绘画技能图标
+			  t_sprintf(nSprName, "%s", pSkill->getIconPath().c_str());
+			  g_StrLower(nSprName);
+			  CCSprite* btn_sprite_n = NULL;
+			  CCSprite* btn_sprite_s = NULL;
+			  bgCur = _getinidata.findinidata_one(nSprName,0,&m_nWidth,&m_nHeight,&nFrams,&nSprInfo);
+			  if (!bgCur) continue;
+			  
+			  if (nTempSize.width<=0)
+			     nTempSize.width =bgCur->getContentSize().width*3;
+
+			  if  (nColl==3)
+			  {//每行三个
+				  nColl = 0;
+				  offsetSizeH +=bgCur->getContentSize().height; //高度增加
+				  nstartPosX  = 0;//长度复原
+			  }
+			  btn_sprite_n = CCSprite::createWithTexture(bgCur);
+			  btn_sprite_s = CCSprite::createWithTexture(bgCur);
+			  CCMenuItemSprite *tempSpr=CCMenuItemSprite::create(btn_sprite_n, btn_sprite_s,NULL,this,menu_selector(KuiSortSkill_l::skillCallback));
+			  tempSpr->setPosition(ccp(nstartPosX,offsetSizeH));
+			  nstartPosX +=bgCur->getContentSize().width;
+			  sortlistMenu->addChild_(tempSpr,i+1);
+			  nColl++;
+			}
+		}
+		//sortlistMenu->alignItemsInRows(3,3,3,3,NULL);
+		nTempSize.height = offsetSizeH; //总高度
+		ParentNode_ItemEx->setContentSize(nTempSize);
+
+		m_selMask = Sprite::create("sel_mask.png");
+		//m_selMask->setAnchorPoint(Vec2(0, 0));
+		m_selMask->setPosition(Vec2(0, 0));
+		if(bgCur)
+		  m_selMask->setContentSize(bgCur->getContentSize());
+		m_selMask->setVisible(false);
+        
+		ParentNode_ItemEx->addChild(m_selMask, 100);
+	}
+
+	
+}
+//菜单回调
+void KuiSortSkill_l::skillCallback(CCObject* pSender)
+{
+	if (ParentNode_ItemEx && sDescLayer)
+	{
+       ParentNode_ItemEx->removeChild(sDescLayer,TRUE);
+	   sDescLayer = NULL;
+	}
+
+	if (pSender)
+	{
+		CCMenuItemSprite *nCerBox  = (CCMenuItemSprite * )pSender;
+		if (nCerBox)
+		{
+		  int nSkillIdx = nCerBox->getTag()-1;
+		  if  (m_Skills[nSkillIdx].uId<=0 || m_Skills[nSkillIdx].uId>=MAX_SKILL) return;
+		  ISkill *pSkill = g_SkillManager.GetSkill(m_Skills[nSkillIdx].uId,1);
+		  if (pSkill)
+		  {//绘画技能图标
+			int nCurLevel = m_Skills[nSkillIdx].nLevel;
+			char nIconName[128];
+			ZeroMemory(nIconName,sizeof(nIconName));
+		    t_sprintf(nIconName, "%s", pSkill->getIconPath().c_str());
+
+			KUiItemdObject skillData;
+			ZeroMemory(&skillData,sizeof(KUiItemdObject));
+			//skillData.nRect;//= getRect(SkillNode,0);
+			skillData.nRect.size   = nCerBox->getContentSize();
+			skillData.nRect.origin = nCerBox->getPosition();
+
+			skillData.nRect.origin.x = -skillData.nRect.size .width/2;
+			skillData.nRect.origin.y = skillData.nRect.origin.y;
+			skillData.nGenkind        = m_origin.y;
+
+			skillData.uId        = m_Skills[nSkillIdx].uId;
+			skillData.uGenre = m_Skills[nSkillIdx].uGenre;
+			skillData.nindex  = 0;//Npc[Player[CLIENT_PLAYER_INDEX].m_nIndex].m_SkillList.FindSame(Skills[i].uId);
+			//int nList = Npc[Player[CLIENT_PLAYER_INDEX].m_nIndex].m_SkillList.FindSame(Skills[i].uId);
+			skillData.DataH   = 0;//Npc[Player[CLIENT_PLAYER_INDEX].m_nIndex].m_SkillList.GetAddPoint(skillData.nindex);
+			skillData.DataW  = 0;//Npc[Player[CLIENT_PLAYER_INDEX].m_nIndex].m_SkillList.GetEnChance(skillData.nindex);
+			sDescLayer = KuiSkilldesc::create(m_Skills[nSkillIdx].uId,nCurLevel,skillData,this,callfuncN_selector(KuiSortSkill_l::closeSkilldescPadCallback),1);		
+			ParentNode_ItemEx->addChild(sDescLayer,2);
+			if (m_selMask)
+			{
+				m_selMask->setVisible(true);
+				m_selMask->setPosition(nCerBox->getPosition());
+			}
+
+			if (g_GameWorld)
+				g_GameWorld->setattackSprInfo(pSkill->GetSkillId(),m_Skills[nSkillIdx].uGenre,nIconName);
+		  }
+		}
+	}
+	
+}
+
+void KuiSortSkill_l::closeSkilldescPadCallback(CCNode *pNode)
+{
+
+}
+// -------------------------------------------------------------------------
+// 功能	: 更新数据
+// -------------------------------------------------------------------------
+void KuiSortSkill_l::UpdateData()
+{
+	if (!g_GameWorld || !g_pCoreShell) return;
+}
+
+//设置确定取消按钮,参数：调用层对象，调用层回调函数
+void KuiSortSkill_l::setcoloseButton(CCObject * callbackListener,SEL_CallFuncN callfun)
+{
+	m_callbackListener = callbackListener;
+	m_callfun = callfun;
+}
+//执行上层对象的回调函数，关闭弹出框
+void KuiSortSkill_l::buttonCallBackFunc(CCObject * pSender)
+{
+	CCNode * node = NULL;
+	if (pSender)
+		node = dynamic_cast<CCNode *>(pSender);
+	//node->setTag(3000);//设置tag，在调用层可以获取到
+	if (m_callfun &&  m_callbackListener)
+		(m_callbackListener->*m_callfun)(node);
+
+	this->removeFromParent();
+}
+
+//关闭弹出框
+void KuiSortSkill_l::closePopLayer(CCObject * pSender)
+{
+	this->removeFromParent();
+}
+
+CCRect KuiSortSkill_l::getRect(CCNode* pNode,int i)
+{
+	CCRect  rc;
+	rc.origin     = pNode->getPosition(); //这个因该是图内偏移
+	//visibleSize
+	rc.size       = pNode->getContentSize();
+
+	rc.origin.x   = m_origin.x - m_size.width/2 + rc.origin.x; //起点最左边
+	rc.origin.y   = m_origin.y - m_size.height/2+ rc.origin.y; //最上边    //- rc.origin.y
+	
+	return rc;
+}
+//触摸函数onTouchBegan，返回true
+bool KuiSortSkill_l::onTouchBegan(CCTouch *pTouch, CCEvent *pEvent)
+{
+    CCLOG("KuiSortSkill_l 283");
+	//CCSetIterator it = pTouch->begin();
+	//CCTouch* touch = (CCTouch*)(*it);
+	//containsPoint(convertTouchToNodeSpaceAR(touch))
+	CCPoint location = pTouch->getLocation();//目的的坐标?屏幕点击处
+	buttonCallBackFunc(NULL);
+	return true;
+}
+
+void KuiSortSkill_l::update(float delta)
+{
+	//ccMessageBox_new("无限循环","update");
+	if (isOpen && g_pCoreShell)
+	{
+	   // m_nMoney = g_pCoreShell->GetGameData(GDI_PLAYER_HOLD_MONEY, 0, 0);
+	  //	m_nXu    = g_pCoreShell->GetGameData(GDI_PLAYER_HOLD_XU, 0, 0);
+	}
+}
+
+void KuiSortSkill_l::draw(cocos2d::Renderer *renderer, const Mat4 &transform, uint32_t flags)
+{
+	//ccMessageBox_new("无限循环","draw");
+}

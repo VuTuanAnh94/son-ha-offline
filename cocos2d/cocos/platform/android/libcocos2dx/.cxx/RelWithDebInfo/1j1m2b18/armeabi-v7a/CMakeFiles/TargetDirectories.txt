@@ -1,0 +1,3 @@
+D:/DATA/Cocos2dx/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/.cxx/RelWithDebInfo/1j1m2b18/armeabi-v7a/CMakeFiles/libcocos2dx.dir
+D:/DATA/Cocos2dx/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/.cxx/RelWithDebInfo/1j1m2b18/armeabi-v7a/CMakeFiles/edit_cache.dir
+D:/DATA/Cocos2dx/projectdebug/cocos2d/cocos/platform/android/libcocos2dx/.cxx/RelWithDebInfo/1j1m2b18/armeabi-v7a/CMakeFiles/rebuild_cache.dir

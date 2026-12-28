@@ -1,0 +1,1 @@
+D:\DATA\Cocos2dx\projectdebug\cocos2d\cocos\platform\android\libcocos2dx\build\intermediates\cxx\Debug\281v4h6f\obj\armeabi-v7a
