@@ -27,6 +27,7 @@
 #include "gameui/Uiglobaldata.h"
 #include "gamescene/KUpdateLayer.h"
 #include "vn/gamescence/KUpdateLayerVN.h"
+#include "vn/gameui/Klogin_f_VN.h"
 #include "offline_server/OfflineServer.h"
 //#include "gamescene/KgameWorld.h"
 #include "gamecore/KCore.h"
@@ -102,7 +103,7 @@ bool AppDelegate::applicationDidFinishLaunching() {
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_WIN32) || (CC_TARGET_PLATFORM == CC_PLATFORM_MAC) || (CC_TARGET_PLATFORM == CC_PLATFORM_LINUX)
         glview = GLViewImpl::createWithRect("Win32 - JX1Mobile", cocos2d::Rect(0, 0, mediumResolutionSize.width, mediumResolutionSize.height));
 #else
-        glview = GLViewImpl::create("jx1client_new");
+        glview = GLViewImpl::create("Son Ha Offline");
 #endif
         //glview->setFrameZoomFactor(1.5f);
         director->setProjection(Director::Projection::_2D);
@@ -110,8 +111,31 @@ bool AppDelegate::applicationDidFinishLaunching() {
         director->setOpenGLView(glview);
     }
 
+    std::string externalFilesRoot;
 #ifndef WIN32
-    g_SetRootPath(NULL) ;
+    cocos2d::JniMethodInfo externalFilesMethod;
+    if (cocos2d::JniHelper::getStaticMethodInfo(
+            externalFilesMethod,
+            "com/sonha/offline/AppActivity",
+            "getExternalFilesPath",
+            "()Ljava/lang/String;")) {
+        jstring path = static_cast<jstring>(
+            externalFilesMethod.env->CallStaticObjectMethod(
+                externalFilesMethod.classID,
+                externalFilesMethod.methodID));
+        if (path) {
+            const char* utfPath = externalFilesMethod.env->GetStringUTFChars(path, nullptr);
+            if (utfPath) {
+                externalFilesRoot = utfPath;
+                g_SetRootPath(const_cast<char*>(utfPath));
+                externalFilesMethod.env->ReleaseStringUTFChars(path, utfPath);
+            }
+            externalFilesMethod.env->DeleteLocalRef(path);
+        }
+        externalFilesMethod.env->DeleteLocalRef(externalFilesMethod.classID);
+    } else {
+        g_SetRootPath(NULL);
+    }
 	// turn on display FPS
 	director->setDisplayStats(false);
 #else
@@ -183,8 +207,31 @@ bool AppDelegate::applicationDidFinishLaunching() {
     // create a scene. it's an autorelease object KUpdateLayer::scene();//
     //auto scene = KUpdateLayer::scene();
 	//auto scene = HelloWorld::createScene();
-    // run
-    auto scene = KUpdateLayerVN::scene();
+    // Offline mode: initialize local PAK packages and enter login directly.
+    char manifestPath[256];
+    const char* pakManifests[] = {
+        "/package.ini",
+        "/data/package.ini",
+        "data\\package.ini",
+        "data/package.ini",
+        "package.ini"
+    };
+    for (int i = 0; i < 5; ++i) {
+        if (i < 2 && !externalFilesRoot.empty()) {
+            std::snprintf(manifestPath, sizeof(manifestPath),
+                          "%s%s", externalFilesRoot.c_str(), pakManifests[i]);
+        } else if (i >= 2) {
+            std::snprintf(manifestPath, sizeof(manifestPath),
+                          "%s", pakManifests[i]);
+        } else {
+            continue;
+        }
+        if (g_pcPakList.Open(manifestPath) > 0) {
+            break;
+        }
+    }
+
+    auto scene = Klogin_f_VN::scene();
     
     director->runWithScene(scene);
 

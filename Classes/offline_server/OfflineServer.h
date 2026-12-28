@@ -6,6 +6,8 @@
 #include <thread>
 #include <vector>
 
+#include "../engine/KbugInfo.h"
+
 #ifdef _WIN32
 using OfflineSocket = unsigned long long;
 #else

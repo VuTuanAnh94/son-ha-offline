@@ -30,6 +30,7 @@ namespace {
 const char* const OFFLINE_HOST = "127.0.0.1";
 const unsigned short OFFLINE_PORT = 56722;
 const unsigned int OFFLINE_CLIENT_KEY = 54354353;
+const std::size_t OFFLINE_MAX_PLAYER_PER_ACCOUNT = 3;
 
 #pragma pack(push, 1)
 struct OfflineCipherHandshake {
@@ -276,13 +277,13 @@ bool EmbeddedOfflineServer::start() {
 
     int bindListenResult =
 #ifdef _WIN32
-        bind(static_cast<SOCKET>(m_listenSocket),
-             reinterpret_cast<sockaddr*>(&address),
-             sizeof(address));
+        ::bind(static_cast<SOCKET>(m_listenSocket),
+               reinterpret_cast<sockaddr*>(&address),
+               sizeof(address));
 #else
-        bind(m_listenSocket,
-             reinterpret_cast<sockaddr*>(&address),
-             sizeof(address));
+        ::bind(m_listenSocket,
+               reinterpret_cast<sockaddr*>(&address),
+               sizeof(address));
 #endif
     if (bindListenResult != 0) {
         closeSocket(m_listenSocket);
@@ -486,7 +487,7 @@ void EmbeddedOfflineServer::clientLoop(OfflineSocket socket) {
                 static_cast<BYTE>(s2c_syncrolelist);
             for (std::size_t i = 0;
                  i < roles.size() &&
-                 i < MAX_PLAYER_PER_ACCOUNT;
+                 i < OFFLINE_MAX_PLAYER_PER_ACCOUNT;
                  ++i) {
                 addRoleToPayload(roleList, i, roles[i]);
             }
@@ -496,9 +497,9 @@ void EmbeddedOfflineServer::clientLoop(OfflineSocket socket) {
                                 sizeof(roleList));
 
             std::size_t roleCount =
-                roles.size() < MAX_PLAYER_PER_ACCOUNT
+                roles.size() < OFFLINE_MAX_PLAYER_PER_ACCOUNT
                     ? roles.size()
-                    : MAX_PLAYER_PER_ACCOUNT;
+                    : OFFLINE_MAX_PLAYER_PER_ACCOUNT;
             std::vector<unsigned char> rolePayload(
                 offsetof(TProcessData, pDataBuffer) + 1 +
                 roleCount * sizeof(RoleBaseInfo));
@@ -606,7 +607,7 @@ void EmbeddedOfflineServer::clientLoop(OfflineSocket socket) {
                     static_cast<BYTE>(s2c_syncrolelist);
                 for (std::size_t i = 0;
                      i < roles.size() &&
-                     i < MAX_PLAYER_PER_ACCOUNT;
+                     i < OFFLINE_MAX_PLAYER_PER_ACCOUNT;
                      ++i) {
                     addRoleToPayload(roleList, i, roles[i]);
                 }

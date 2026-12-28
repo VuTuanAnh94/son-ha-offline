@@ -22,6 +22,9 @@ bool  KUpdateLayerVN::init()
 		return false;
 	}
 
+	_clientNoNetWork = true;
+	isOver = true;
+
 	__pSound = SimpleAudioEngine::getInstance();
     ccFileUtils = FileUtils::getInstance();
     m_downloadDir = ccFileUtils->getWritablePath();
@@ -32,8 +35,8 @@ bool  KUpdateLayerVN::init()
     #elif (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
         //android
         JNIEnv* env = cocos2d::JniHelper::getEnv();
-        jclass clazz = env->FindClass("org/cocos2dx/cpp/AppActivity");
-        jmethodID methodID = env->GetStaticMethodID(clazz, "getStoragePath", "()Ljava/lang/String;");
+        jclass clazz = env->FindClass("com/sonha/offline/AppActivity");
+        jmethodID methodID = env->GetStaticMethodID(clazz, "getExternalFilesPath", "()Ljava/lang/String;");
         jstring jstr = (jstring)env->CallStaticObjectMethod(clazz, methodID);
         const char* str = env->GetStringUTFChars(jstr, nullptr);
         std::string g_storagePath;
@@ -145,6 +148,18 @@ bool  KUpdateLayerVN::init()
 	copyData("package.ini");
 	//copyData("update.pak");
 	++m_nLoadedResources;
+	const char* pakManifests[] = {
+		"data\\package.ini",
+		"data/package.ini",
+		"package.ini"
+	};
+	for (int i = 0; i < 3; ++i) {
+		char manifestPath[128];
+		t_sprintf(manifestPath, "%s", pakManifests[i]);
+		if (g_pcPakList.Open(manifestPath) > 0) {
+			break;
+		}
+	}
 	std::string fielDir;
 
 	fielDir = "data/package.ini";
@@ -356,40 +371,22 @@ bool  KUpdateLayerVN::init()
 	PhienBan->setColor(Color3B::GREEN);
 	this->addChild(PhienBan,1);
 
+	this->scheduleOnce(schedule_selector(KUpdateLayerVN::enterOfflineLogin), 0.0f);
 
 	return true;
 }
+
+void KUpdateLayerVN::enterOfflineLogin(float)
+{
+	UiSoundLoadSetting();
+	CCDirector::getInstance()->replaceScene(Klogin_f_VN::scene());
+}
+
 #include <gameui/DeviceInfo.h>
 #include <vn/gameui/KuiWarnInfoVN.h>
 void KUpdateLayerVN::loadSuccess()
 {
-	int osVersion = DeviceInfo::getOSVersion();
-	 char nTempChar[128];
-    #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
-        //if (osVersion < 28) // Chỉ chạy trên anroid 10 trở lên 29
-		if (osVersion < 25) // Chỉ chạy trên anroid 7.1 trở lên 25
-        {
-			t_sprintf(nTempChar, "Bạn cần cập nhật Thiết bị của bạn lên phiên bản Android 7.1 mới có thể vào game !");
-			this->addChild(KuiWarnInfoVN::ccMessageBox_new(nTempChar, "", 4), ORDER_UI_DIALOD, OBJ_NODE_WARNING);
-		}
-		else
-        {
-			if (checkGameVersion())
-			{
-				// Nếu đạt yêu cầu phiên bản, vào game
-				UiSoundLoadSetting();
-				CCDirector::sharedDirector()->replaceScene(Klogin_f_VN::scene());
-			}
-        }
-    #elif (CC_TARGET_PLATFORM == CC_PLATFORM_IOS)
-        // Nếu đạt yêu cầu phiên bản, vào game
-			if (checkGameVersion())
-			{
-				// Nếu đạt yêu cầu phiên bản, vào game
-				UiSoundLoadSetting();
-				CCDirector::sharedDirector()->replaceScene(Klogin_f_VN::scene());
-			}
-    #endif
+	enterOfflineLogin(0.0f);
 }
 
 bool KUpdateLayerVN::checkGameVersion()

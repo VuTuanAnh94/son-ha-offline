@@ -30,7 +30,7 @@ void SaveTransferBridge::exportSave() {
     cocos2d::JniMethodInfo methodInfo;
     if (cocos2d::JniHelper::getStaticMethodInfo(
             methodInfo,
-            "org/cocos2dx/cpp/AppActivity",
+            "com/sonha/offline/AppActivity",
             "exportSaveWithPicker",
             "(Ljava/lang/String;)V")) {
         jstring path = methodInfo.env->NewStringUTF(temporaryPath.c_str());
@@ -57,7 +57,7 @@ void SaveTransferBridge::importSave() {
     cocos2d::JniMethodInfo methodInfo;
     if (cocos2d::JniHelper::getStaticMethodInfo(
             methodInfo,
-            "org/cocos2dx/cpp/AppActivity",
+            "com/sonha/offline/AppActivity",
             "importSaveWithPicker",
             "()V")) {
         methodInfo.env->CallStaticVoidMethod(
@@ -81,7 +81,7 @@ bool SaveTransferBridge::importSaveFromTemporaryFile(
 
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
 extern "C" JNIEXPORT void JNICALL
-Java_org_cocos2dx_cpp_AppActivity_nativeImportSaveFromPath(
+Java_com_sonha_offline_AppActivity_nativeImportSaveFromPath(
     JNIEnv* env,
     jclass,
     jstring temporaryPath) {
@@ -98,7 +98,7 @@ Java_org_cocos2dx_cpp_AppActivity_nativeImportSaveFromPath(
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_org_cocos2dx_cpp_AppActivity_nativePrepareExportSave(
+Java_com_sonha_offline_AppActivity_nativePrepareExportSave(
     JNIEnv*,
     jclass) {
     SaveTransferBridge::exportSave();

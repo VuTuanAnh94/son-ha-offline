@@ -26,7 +26,7 @@ public:
 #if CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID
         cocos2d::JniMethodInfo methodInfo;
 
-        if (!cocos2d::JniHelper::getStaticMethodInfo(methodInfo, "org/cocos2dx/cpp/Connectivity", "isConnectedToInternet", "()Z")) {
+        if (!cocos2d::JniHelper::getStaticMethodInfo(methodInfo, "com/sonha/offline/AppActivity", "isConnectedToInternet", "()Z")) {
             return false;
         }
 
@@ -46,7 +46,7 @@ public:
 #if CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID
         cocos2d::JniMethodInfo methodInfo;
 
-        if (!cocos2d::JniHelper::getStaticMethodInfo(methodInfo, "org/cocos2dx/cpp/Connectivity", "isConnectionTypeFast", "()Z")) {
+        if (!cocos2d::JniHelper::getStaticMethodInfo(methodInfo, "com/sonha/offline/AppActivity", "isConnectionTypeFast", "()Z")) {
             return false;
         }
 
@@ -66,7 +66,7 @@ public:
 #if CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID
         cocos2d::JniMethodInfo methodInfo;
 
-        if (!cocos2d::JniHelper::getStaticMethodInfo(methodInfo, "org/cocos2dx/cpp/Connectivity", "isConnectionTypeMobile", "()Z")) {
+        if (!cocos2d::JniHelper::getStaticMethodInfo(methodInfo, "com/sonha/offline/AppActivity", "isConnectionTypeMobile", "()Z")) {
             return false;
         }
 

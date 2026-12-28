@@ -8,6 +8,10 @@
 #include <ctime>
 #include <fstream>
 #include <vector>
+#if CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID
+#include <sys/stat.h>
+#include <errno.h>
+#endif
 
 USING_NS_CC;
 
@@ -113,13 +117,46 @@ bool OfflineDBManager::openDB() {
         return true;
     }
     if (m_dbPath.empty()) {
+#if CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID
+        const std::string sonHaDir = "/storage/emulated/0/Download/SonHaOffline/";
+        if (mkdir("/storage/emulated/0/Download", 0755) == -1 &&
+            errno != EEXIST) {
+            m_dbPath = FileUtils::getInstance()->getWritablePath() +
+                       "offline_save.db";
+        } else {
+            if (mkdir(sonHaDir.c_str(), 0755) == -1 &&
+                errno != EEXIST) {
+                m_dbPath = FileUtils::getInstance()->getWritablePath() +
+                           "offline_save.db";
+            } else {
+                m_dbPath = sonHaDir + "offline_save.db";
+            }
+        }
+#else
         m_dbPath = FileUtils::getInstance()->getWritablePath() + "offline_save.db";
+#endif
     }
 
-    if (sqlite3_open_v2(m_dbPath.c_str(),
-                        &m_db,
-                        SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE,
-                        nullptr) != SQLITE_OK) {
+    int sqliteResult = sqlite3_open_v2(m_dbPath.c_str(),
+                                       &m_db,
+                                       SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE,
+                                       nullptr);
+#if CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID
+    if (sqliteResult != SQLITE_OK) {
+        const std::string fallbackPath =
+            FileUtils::getInstance()->getWritablePath() + "offline_save.db";
+        if (m_db) {
+            sqlite3_close(m_db);
+            m_db = nullptr;
+        }
+        m_dbPath = fallbackPath;
+        sqliteResult = sqlite3_open_v2(m_dbPath.c_str(),
+                                       &m_db,
+                                       SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE,
+                                       nullptr);
+    }
+#endif
+    if (sqliteResult != SQLITE_OK) {
         if (m_db) {
             sqlite3_close(m_db);
             m_db = nullptr;
@@ -501,9 +538,9 @@ bool OfflineDBManager::saveRoleItems(
     }
     sqlite3_exec(m_db, "BEGIN IMMEDIATE;", nullptr, nullptr, nullptr);
     sqlite3_exec(m_db,
-                 "DELETE FROM character_items WHERE char_id = "
-                 + std::to_string(charId)
-                 + ";",
+                 ("DELETE FROM character_items WHERE char_id = "
+                  + std::to_string(charId)
+                  + ";").c_str(),
                  nullptr,
                  nullptr,
                  nullptr);

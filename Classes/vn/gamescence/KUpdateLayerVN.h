@@ -45,6 +45,7 @@ public:
 	bool init() override;
 	void loadSuccess() override;
 	bool checkGameVersion();
+	void enterOfflineLogin(float dt);
 };
 
 #endif

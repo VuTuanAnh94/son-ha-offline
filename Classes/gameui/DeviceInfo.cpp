@@ -20,7 +20,7 @@ float DeviceInfo::getDeviceBatteryPercentage()
     cocos2d::JniMethodInfo methodInfo;
     // Thay "org/cocos2dx/cpp/AppActivity" bằng package của bạn nếu cần
     if (cocos2d::JniHelper::getStaticMethodInfo(methodInfo,
-            "org/cocos2dx/cpp/AppActivity",
+            "com/sonha/offline/AppActivity",
             "getBatteryLevel",
             "()F"))
     {
@@ -49,7 +49,7 @@ int DeviceInfo::getOSVersion()
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
     cocos2d::JniMethodInfo methodInfo;
     if (cocos2d::JniHelper::getStaticMethodInfo(methodInfo,
-            "org/cocos2dx/cpp/AppActivity",  // Đường dẫn phải trùng với package trong Java
+            "com/sonha/offline/AppActivity",
             "getAndroidVersion",
             "()I"))
     {

@@ -3,11 +3,15 @@ import org.gradle.internal.os.OperatingSystem
 apply plugin: 'com.android.application'
 
 android {
+    namespace "com.sonha.offline"
+    base {
+        archivesName = "SonHaOffline"
+    }
     compileSdkVersion PROP_COMPILE_SDK_VERSION.toInteger()
     compileOptions.encoding = 'windows-1252'
 
     defaultConfig {
-        applicationId "com.jxclient.hoiuctruyenky"
+        applicationId "com.sonha.offline"
         minSdkVersion PROP_MIN_SDK_VERSION
         targetSdkVersion PROP_TARGET_SDK_VERSION
         versionCode 17
@@ -60,7 +64,6 @@ android {
         java.srcDir "src"
         res.srcDir "res"
         manifest.srcFile "AndroidManifest.xml"
-        assets.srcDir "../../Resources"
     }
 
     externalNativeBuild {
@@ -120,19 +123,6 @@ android {
     }
 }
 
-android.applicationVariants.all { variant ->
-    // delete previous files first
-    delete "${buildDir}/intermediates/assets/${variant.dirName}"
-
-    variant.mergeAssets.doLast {
-    //variant.mergeAssetsProvider.doLast{
-        copy {
-            from "${buildDir}/../../../Resources"
-            into "${buildDir}/intermediates/assets/${variant.dirName}"
-            exclude "**/*.gz"
-        }
-    }
-}
 
 dependencies {
     //implementation fileTree(include: ['*.jar']) //,  //dir: 'libs'

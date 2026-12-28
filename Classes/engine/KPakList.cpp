@@ -15,6 +15,11 @@
 #include "KPakList.h"
 #include "KGbktoUtf8.h"
 #include "../gameui/Uiglobaldata.h"
+#include <cstring>
+#if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
+#include "platform/android/jni/JniHelper.h"
+#include <jni.h>
+#endif
 #ifdef WIN32
 #include "../gamecore/KLogFile.h"
 extern  CLogFile        g_LogFile;
@@ -140,6 +145,38 @@ int KPakList::Open(char* pPakListFile,int nKind)
 	KIniFile IniFile;
 	#define	SECTION "Package"
 	bool bResult = false;
+#if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
+	cocos2d::JniMethodInfo externalFilesMethod;
+	if (cocos2d::JniHelper::getStaticMethodInfo(
+			externalFilesMethod,
+			"com/sonha/offline/AppActivity",
+			"getExternalFilesPath",
+			"()Ljava/lang/String;")) {
+		jstring path = static_cast<jstring>(
+			externalFilesMethod.env->CallStaticObjectMethod(
+				externalFilesMethod.classID,
+				externalFilesMethod.methodID));
+		if (path) {
+			const char* utfPath =
+				externalFilesMethod.env->GetStringUTFChars(path, nullptr);
+			if (utfPath) {
+				char externalPackagePaths[2][MAX_PATH];
+				t_sprintf(externalPackagePaths[0], "%s/package.ini", utfPath);
+				t_sprintf(externalPackagePaths[1], "%s/data/package.ini", utfPath);
+				for (int i = 0; i < 2; ++i) {
+					if (IniFile.Load(externalPackagePaths[i])) {
+						pPakListFile = externalPackagePaths[i];
+						break;
+					}
+					IniFile.Clear();
+				}
+				externalFilesMethod.env->ReleaseStringUTFChars(path, utfPath);
+			}
+			externalFilesMethod.env->DeleteLocalRef(path);
+		}
+		externalFilesMethod.env->DeleteLocalRef(externalFilesMethod.classID);
+	}
+#endif
 	if (IniFile.Load(pPakListFile)) //加载本地的 packpage.ini
 	{
 		//ccMessageBox_new(pPakListFile,"KPakList::Open::IniFile.Load");
