@@ -28,3 +28,8 @@ libs/
 Thumbs.db
 
 *.tmp
+
+*.tmp
+*.log
+*.bak
+/data/
