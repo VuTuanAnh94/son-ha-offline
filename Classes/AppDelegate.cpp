@@ -30,6 +30,8 @@
 #include "vn/gameui/Klogin_f_VN.h"
 #include "offline_server/OfflineServer.h"
 #include "extensions/assets-manager/ZipArchive.h"
+#include "engine/KIniFile.h"
+#include <fstream>
 //#include "gamescene/KgameWorld.h"
 #include "gamecore/KCore.h"
 //add by tuanln v2
@@ -71,6 +73,70 @@ static Scene* createResourceNoticeScene(const std::string& message)
         layer->addChild(label);
     }
     return scene;
+}
+
+static bool copyResourceManifest(const std::string& externalFilesRoot)
+{
+    const std::string sourcePath = externalFilesRoot + "/package.ini";
+    const std::string destinationDir = externalFilesRoot + "/data";
+    const std::string destinationPath = destinationDir + "/package.ini";
+    auto* fileUtils = FileUtils::getInstance();
+
+    if (!fileUtils->isFileExist(sourcePath) ||
+        fileUtils->isFileExist(destinationPath))
+    {
+        return true;
+    }
+
+    if (!fileUtils->isDirectoryExist(destinationDir) &&
+        !fileUtils->createDirectory(destinationDir))
+    {
+        return false;
+    }
+
+    std::ifstream source(sourcePath.c_str(), std::ios::binary);
+    std::ofstream destination(destinationPath.c_str(), std::ios::binary | std::ios::trunc);
+    if (!source || !destination)
+        return false;
+    destination << source.rdbuf();
+    return destination.good();
+}
+
+static bool validateResourceManifest(const std::string& externalFilesRoot)
+{
+    auto* fileUtils = FileUtils::getInstance();
+    std::string packagePath = externalFilesRoot + "/package.ini";
+    if (!fileUtils->isFileExist(packagePath))
+        packagePath = externalFilesRoot + "/data/package.ini";
+    if (!fileUtils->isFileExist(packagePath) ||
+        !fileUtils->isDirectoryExist(externalFilesRoot + "/data"))
+    {
+        return false;
+    }
+
+    KIniFile packageIni;
+    if (!packageIni.Load(const_cast<char*>(packagePath.c_str())))
+        return false;
+
+    char pakName[128];
+    for (int i = 0; i < 64; ++i)
+    {
+        pakName[0] = '\0';
+        const std::string key = std::to_string(i);
+        if (!packageIni.GetString("Package", key.c_str(), "", pakName, sizeof(pakName)))
+            continue;
+        if (pakName[0] == '\0')
+            continue;
+
+        std::string pakPath = externalFilesRoot + "/data/" + pakName;
+        if (!fileUtils->isFileExist(pakPath))
+        {
+            packageIni.Clear();
+            return false;
+        }
+    }
+    packageIni.Clear();
+    return true;
 }
 
 //float  curSalx = 0.52;
@@ -182,6 +248,7 @@ bool AppDelegate::applicationDidFinishLaunching() {
     m_SDcardDirPathNoLine = externalFilesRoot;
     g_SetRootPath(const_cast<char*>(externalFilesRoot.c_str()));
     FileUtils::getInstance()->addSearchPath(externalFilesRoot, true);
+    FileUtils::getInstance()->addSearchPath(externalFilesRoot + "/data", true);
 
 	//CCRANDOM_0_1();
     // set FPS. the default value is 1.0/60 if you don't call this
@@ -249,13 +316,12 @@ bool AppDelegate::applicationDidFinishLaunching() {
     //auto scene = KUpdateLayer::scene();
 	//auto scene = HelloWorld::createScene();
     // Offline mode: initialize local PAK packages and enter login directly.
-    bool packageExists =
-        FileUtils::getInstance()->isFileExist(externalFilesRoot + "/package.ini") ||
-        FileUtils::getInstance()->isFileExist(externalFilesRoot + "/data/package.ini");
-    bool dataDirExists =
-        FileUtils::getInstance()->isDirectoryExist(externalFilesRoot + "/data");
-
-    if (!packageExists || !dataDirExists)
+    const bool resourcesReady = validateResourceManifest(externalFilesRoot);
+    if (resourcesReady)
+    {
+        copyResourceManifest(externalFilesRoot);
+    }
+    else
     {
         std::string zipPath;
         const char* zipCandidates[] = {
@@ -287,6 +353,7 @@ bool AppDelegate::applicationDidFinishLaunching() {
             FileUtils::getInstance()->addSearchPath(
                 FileUtils::getInstance()->getWritablePath(), true);
             static ZipArchive resourceArchive;
+            resourceArchive.setRootPath(externalFilesRoot);
             resourceArchive.startDecompression(zipPath);
             director->runWithScene(
                 createResourceNoticeScene("Dang giai nen tai nguyen Son Ha Offline..."));

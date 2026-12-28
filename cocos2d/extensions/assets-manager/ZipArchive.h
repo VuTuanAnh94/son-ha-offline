@@ -13,6 +13,8 @@ public:
 	~ZipArchive();
 
 	void startDecompression(const std::string &zip);
+	void setRootPath(const std::string &rootPath);
+	const std::string& getRootPath() const { return m_rootPath; }
 
 	bool decompress();
 	int getCurProgress();
@@ -21,6 +23,7 @@ public:
 	bool m_isStart;
 private:
 	mutex				m_mutex;
+	std::string m_rootPath;
 	std::string basename(const std::string& path) const;
 	FileUtils *_fileUtils;
 };

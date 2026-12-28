@@ -27,6 +27,11 @@
    - `KloginVN.cpp`: guard `bgSprite != nullptr` trước `setPosition()`, `getTextureRect()` và `setScale()` tại vùng nền login; khi thiếu ảnh trong PAK lẫn `login_bg.png`, tạo nền dự phòng `LayerColor::create(Color4B(20, 20, 30, 255))`; thêm khóa chống gửi `c2s_login` liên tục.
    - `KuiSelserverVN.cpp`: thêm cờ `_g_serverSelectionInProgress` để khóa thao tác chọn server nhiều lần tới `127.0.0.1:56722`, tránh tạo socket/callback trùng lặp.
    - `KuiSelPlayerVN.cpp`: guard `bgSprite != nullptr` trước mọi thao tác với `transence.png` trong `onSuccess()`; kiểm tra kích thước texture trước scale; khi thiếu ảnh chuyển cảnh, tạo nền đen `LayerColor::create(Color4B(0, 0, 0, 255))` rồi mới chuyển sang `KTranSence::scene()`.
+4. **Cấu trúc dữ liệu gốc đã được khôi phục và thống nhất:**
+   - Không tạo thư mục `sonhaoffline/data/` mới; dữ liệu PAK giữ đúng vị trí nguồn tại [Resources/data/](/e:/sonhaoffline/Resources/data).
+   - [Resources/package.ini](/e:/sonhaoffline/Resources/package.ini) và các manifest package được giữ nguyên trong [Resources/](/e:/sonhaoffline/Resources).
+   - [Resources/data/paklist.ini](/e:/sonhaoffline/Resources/data/paklist.ini) và [Resources/data/musiclist.txt](/e:/sonhaoffline/Resources/data/musiclist.txt) nằm cạnh các PAK như cấu trúc nguồn ban đầu.
+   - Các file PAK nặng không được commit trực tiếp vào Git; dữ liệu phát hành nên được chia thành gói ZIP/part hoặc lưu bằng GitHub Releases/LFS thay vì đặt bản sao trùng tại thư mục gốc `sonhaoffline/data`.
 
 ---
 

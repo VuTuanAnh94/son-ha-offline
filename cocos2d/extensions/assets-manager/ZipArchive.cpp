@@ -37,6 +37,11 @@ void ZipArchive::startDecompression(const std::string &zip)
 	t.detach();
 }
 
+void ZipArchive::setRootPath(const std::string &rootPath)
+{
+	m_rootPath = rootPath;
+}
+
 bool ZipArchive::decompress()
 {
 	// Find root path for zip file
@@ -47,7 +52,9 @@ bool ZipArchive::decompress()
 	//	log("AssetsManagerEx : no root path specified for zip file %s\n", zip.c_str());
 		return false;
 	}
-	const std::string rootPath = FileUtils::getInstance()->getWritablePath();// zip.substr(0, pos + 1);
+	const std::string rootPath = m_rootPath.empty()
+		? FileUtils::getInstance()->getWritablePath()
+		: m_rootPath;
 
 	string zipPath = FileUtils::getInstance()->fullPathForFilename(zip);
 	if (zipPath == "")
@@ -56,10 +63,8 @@ bool ZipArchive::decompress()
 		return false;
 	}
 
-	// Open the zip file
-	ssize_t size = 0;
-	unsigned char *zipFileData = FileUtils::getInstance()->getFileData(zipPath, "rb", &size);
-	unzFile zipfile = unzOpenBuffer(zipFileData,size);
+	// Open from disk to avoid holding the whole archive in RAM.
+	unzFile zipfile = unzOpen(zipPath.c_str());
 	if (!zipfile)
 	{
 		//log("AssetsManagerEx : can not open downloaded zip file %s\n", zipPath.c_str());
