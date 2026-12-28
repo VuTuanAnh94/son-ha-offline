@@ -33,11 +33,24 @@ import android.view.WindowManager.LayoutParams;
 import android.os.BatteryManager;
 import android.content.Intent;
 import android.content.IntentFilter;
-
+import android.app.Activity;
+import android.net.Uri;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 
 
 
 public class AppActivity extends Cocos2dxActivity {
+
+    private static final int REQUEST_EXPORT_SAVE = 7101;
+    private static final int REQUEST_IMPORT_SAVE = 7102;
+    private static String exportTemporaryPath;
+
+    public static native void nativeImportSaveFromPath(String temporaryPath);
+    public static native void nativePrepareExportSave();
 
     public static String getStoragePath() {
         Cocos2dxActivity activity = (Cocos2dxActivity)Cocos2dxActivity.getContext();
@@ -86,5 +99,110 @@ public class AppActivity extends Cocos2dxActivity {
         return Build.VERSION.SDK_INT; // Lay ss phien ban Android (vi d?: 30 cho Android 11)
     }
 
+    public static void exportSaveWithPicker(String temporaryPath) {
+        exportTemporaryPath = temporaryPath;
+        final Activity activity = (Activity) Cocos2dxActivity.getContext();
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("application/octet-stream");
+                intent.putExtra(Intent.EXTRA_TITLE, "SonHaOffline_Backup.sav");
+                activity.startActivityForResult(intent, REQUEST_EXPORT_SAVE);
+            }
+        });
+    }
+
+    public static void exportSaveWithPicker() {
+        nativePrepareExportSave();
+    }
+
+    public static void importSaveWithPicker() {
+        final Activity activity = (Activity) Cocos2dxActivity.getContext();
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("*/*");
+                activity.startActivityForResult(intent, REQUEST_IMPORT_SAVE);
+            }
+        });
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (resultCode != Activity.RESULT_OK || data == null ||
+            data.getData() == null) {
+            return;
+        }
+
+        Uri uri = data.getData();
+        if (requestCode == REQUEST_EXPORT_SAVE) {
+            copyFileToUri(exportTemporaryPath, uri);
+        } else if (requestCode == REQUEST_IMPORT_SAVE) {
+            String temporaryPath =
+                new File(getCacheDir(), "SonHaOffline_Import.sav").getAbsolutePath();
+            if (copyUriToFile(uri, temporaryPath)) {
+                nativeImportSaveFromPath(temporaryPath);
+            }
+        }
+    }
+
+    private boolean copyFileToUri(String sourcePath, Uri targetUri) {
+        InputStream input = null;
+        OutputStream output = null;
+        try {
+            input = new FileInputStream(sourcePath);
+            output = getContentResolver().openOutputStream(targetUri, "w");
+            if (output == null) {
+                return false;
+            }
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = input.read(buffer)) != -1) {
+                output.write(buffer, 0, read);
+            }
+            output.flush();
+            return true;
+        } catch (Exception ignored) {
+            return false;
+        } finally {
+            try {
+                if (input != null) input.close();
+                if (output != null) output.close();
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
+    private boolean copyUriToFile(Uri sourceUri, String targetPath) {
+        InputStream input = null;
+        OutputStream output = null;
+        try {
+            input = getContentResolver().openInputStream(sourceUri);
+            if (input == null) {
+                return false;
+            }
+            output = new FileOutputStream(targetPath);
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = input.read(buffer)) != -1) {
+                output.write(buffer, 0, read);
+            }
+            output.flush();
+            return true;
+        } catch (Exception ignored) {
+            return false;
+        } finally {
+            try {
+                if (input != null) input.close();
+                if (output != null) output.close();
+            } catch (Exception ignored) {
+            }
+        }
+    }
 
 }

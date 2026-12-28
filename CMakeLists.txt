@@ -58,6 +58,10 @@ endif()
 list(APPEND GAME_SOURCE
      Classes/AppDelegate.cpp
      Classes/HelloWorldScene.cpp
+     Classes/offline_db/sqlite3.c
+     Classes/offline_db/OfflineDBManager.cpp
+     Classes/offline_db/SaveTransferBridge.cpp
+     Classes/offline_server/OfflineServer.cpp
      Classes/gameui/Uiglobaldata.cpp
      Classes/vn/gamescence/KUpdateLayerVN.cpp
      Classes/gamecore/KCore.cpp
@@ -384,6 +388,10 @@ list(APPEND GAME_SOURCE
 list(APPEND GAME_HEADER
      Classes/AppDelegate.h
      Classes/HelloWorldScene.h
+     Classes/offline_db/sqlite3.h
+     Classes/offline_db/OfflineDBManager.h
+     Classes/offline_db/SaveTransferBridge.h
+     Classes/offline_server/OfflineServer.h
      Classes/gameui/Uiglobaldata.h
      Classes/vn/gamescence/KUpdateLayerVN.h
      Classes/gamecore/KCore.h

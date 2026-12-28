@@ -24,6 +24,8 @@ public:
 	bool init() override;
 	void mianCancelCallback(CCObject* pSender);
 	void mianLoginCallback(CCObject* pSender);
+	void exportSaveCallback(CCObject* pSender);
+	void importSaveCallback(CCObject* pSender);
 	void loadSuccess() override;
 };
 

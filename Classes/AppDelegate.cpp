@@ -27,6 +27,7 @@
 #include "gameui/Uiglobaldata.h"
 #include "gamescene/KUpdateLayer.h"
 #include "vn/gamescence/KUpdateLayerVN.h"
+#include "offline_server/OfflineServer.h"
 //#include "gamescene/KgameWorld.h"
 #include "gamecore/KCore.h"
 //add by tuanln v2
@@ -47,6 +48,8 @@ using namespace CocosDenshion;
 #endif
 
 USING_NS_CC;
+
+static EmbeddedOfflineServer g_offlineServer;
 
 //float  curSalx = 0.52;
 float  curSalx = 0.58;
@@ -91,6 +94,7 @@ static int register_all_packages()
 }
 
 bool AppDelegate::applicationDidFinishLaunching() {
+    g_offlineServer.start();
     // initialize director
     auto director = Director::getInstance();
     auto glview = director->getOpenGLView();

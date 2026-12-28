@@ -8,6 +8,7 @@
 #include <vn/gameui/Klogin_f_VN.h>
 #include <gameui/KuiWarnInfo.h>
 #include <vn/gameui/KuiSelPlayerVN.h>
+#include <offline_db/SaveTransferBridge.h>
 
 extern iCoreShell* g_pCoreShell;
 extern KImageStore2 m_ImageStore;
@@ -299,6 +300,24 @@ bool KloginVN::init()
 
 	nTestCount = 0;
 
+	LabelTTF* exportLabel = LabelTTF::create("Xuất Save", _language_FontPath, 16);
+	exportLabel->setColor(Color3B::YELLOW);
+	CCMenuItemLabel* exportItem =
+		CCMenuItemLabel::create(exportLabel, this,
+			menu_selector(KloginVN::exportSaveCallback));
+	exportItem->setPosition(origin.x + 70, origin.y + 25);
+
+	LabelTTF* importLabel = LabelTTF::create("Nhập Save", _language_FontPath, 16);
+	importLabel->setColor(Color3B::YELLOW);
+	CCMenuItemLabel* importItem =
+		CCMenuItemLabel::create(importLabel, this,
+			menu_selector(KloginVN::importSaveCallback));
+	importItem->setPosition(origin.x + 70, origin.y + 50);
+
+	Menu* saveMenu = Menu::create(exportItem, importItem, NULL);
+	saveMenu->setPosition(Vec2::ZERO);
+	this->addChild(saveMenu, 5);
+
 	this->scheduleUpdate();
 	//this->setTouchMode(kCCTouchesOneByOne); //????????
 	return true;
@@ -316,6 +335,16 @@ void KloginVN::mianCancelCallback(CCObject* pSender)
 
 	}
 	CCDirector::sharedDirector()->replaceScene(Klogin_f_VN::scene());
+}
+
+void KloginVN::exportSaveCallback(CCObject* pSender)
+{
+	SaveTransferBridge::exportSave();
+}
+
+void KloginVN::importSaveCallback(CCObject* pSender)
+{
+	SaveTransferBridge::importSave();
 }
 
 

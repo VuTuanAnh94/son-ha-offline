@@ -202,7 +202,10 @@ bool KuiSelserverVN::init()
 
 
 	if (!nserlist.Load("\\update10\\FsjxClient.ini"))
+	{
+		selServerCallBack(1, 0, 53);
 		return true;
+	}
 
 	m_pMainLayer = Layer::create();
 
@@ -234,6 +237,11 @@ bool KuiSelserverVN::init()
 
 	int serverCount = 0;
 	nserlist.GetInteger("Region_0", "Count", 0, &serverCount);
+	if (serverCount <= 0)
+	{
+		selServerCallBack(1, 0, 53);
+		return true;
+	}
 
 	if (selserverbox)
 	{
@@ -326,6 +334,33 @@ void KuiSelserverVN::selServerCallBack(int _nRegNoIndex, int _nSerNoIndex, int _
 {
 	char str[128] = { 0 };
 	this->addChild(KuiWarnInfo::ccMessageBox_new("Đang kết nối đến máy chủ"), ORDER_UI_DIALOD, OBJ_NODE_WARNING);
+
+	// Offline mode: bỏ toàn bộ kiểm tra phiên bản và tải danh sách internet.
+	if (nAcclient)
+	{
+		if (nAcclient->FsGameServerConnectTo("127.0.0.1", 56722))
+		{
+			m_ClientChoices.nServerRegionIndex = 1;
+			m_ClientChoices.nSerNoIndex = 0;
+			m_ClientChoices.nMapidx = 53;
+			nAcclient->setBreakTheead(false);
+			nAcclient->Startup();
+			m_bIsClientConnecting = true;
+			strcpy(m_ClientChoices.nServerRegionName, "Sơn Hà Offline");
+			CCDirector::sharedDirector()->replaceScene(KloginVN::scene());
+			return;
+		}
+
+		nAcclient->Cleanup();
+		m_bIsClientConnecting = false;
+		nAcclient->setBreakTheead(true);
+		this->addChild(KuiWarnInfo::ccMessageBox_new(
+			"Không thể kết nối Server Offline tại 127.0.0.1:56722",
+			"Error"),
+			ORDER_UI_DIALOD,
+			OBJ_NODE_WARNING);
+		return;
+	}
 
 	//	CCMenuItemLabel *nCerBox  = (CCMenuItemLabel * )menuItem;
 	KIniFile nClentMak;
