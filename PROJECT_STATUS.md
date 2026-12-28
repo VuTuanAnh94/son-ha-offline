@@ -32,6 +32,8 @@
    - [Resources/package.ini](/e:/sonhaoffline/Resources/package.ini) và các manifest package được giữ nguyên trong [Resources/](/e:/sonhaoffline/Resources).
    - [Resources/data/paklist.ini](/e:/sonhaoffline/Resources/data/paklist.ini) và [Resources/data/musiclist.txt](/e:/sonhaoffline/Resources/data/musiclist.txt) nằm cạnh các PAK như cấu trúc nguồn ban đầu.
    - Các file PAK nặng không được commit trực tiếp vào Git; dữ liệu phát hành nên được chia thành gói ZIP/part hoặc lưu bằng GitHub Releases/LFS thay vì đặt bản sao trùng tại thư mục gốc `sonhaoffline/data`.
+   - Đã push hoàn tất 68 chunk PAK của 40 PAK nguồn thành 34 batch commit lên nhánh `main`; remote cuối cùng đang ở commit `df35f49`.
+   - Các chunk nằm trong [Resources/data-split/](/e:/sonhaoffline/Resources/data-split), có manifest SHA-256 và script [reassemble-data.ps1](/e:/sonhaoffline/Resources/data-split/reassemble-data.ps1) để ghép lại tại thư mục `Resources/data/`.
 
 ---
 
