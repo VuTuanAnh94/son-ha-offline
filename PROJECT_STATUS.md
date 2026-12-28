@@ -12,6 +12,7 @@
    - Đã build thành công `SonHaOffline-debug.apk` bằng JDK 17, arm64-v8a/armeabi-v7a và cấu hình worker thấp.
    - APK đầu ra kích thước 79,157,259 bytes (~75.49MB).
    - Bản desktop: `SonHaOffline_2026-12-28_20-58-00.apk`.
+   - Đã tạo GitHub Release: https://github.com/VuTuanAnh94/son-ha-offline/releases/tag/v2026-12-28-2058-00
    - Sửa compile lỗi thừa `delete[] zipFileData` trong `ZipArchive.cpp` sau khi chuyển sang mở ZIP trực tiếp bằng `unzOpen`.
 
 1. **Khôi phục môi trường phát triển:**
