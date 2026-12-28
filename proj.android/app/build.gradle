@@ -47,8 +47,8 @@ android {
                     targets 'MyGame'
                     //arguments "-DCMAKE_FIND_ROOT_PATH=", "-DANDROID_STL=c++_static", "-DANDROID_TOOLCHAIN=clang", "-DANDROID_ARM_NEON=TRUE"
                     //cppFlags "-frtti -fexceptions -fsigned-char"                                                                           //che do build Release || Debug
-                    arguments "-DCMAKE_FIND_ROOT_PATH=", "-DANDROID_STL=c++_static", "-DANDROID_TOOLCHAIN=clang", "-DANDROID_ARM_NEON=TRUE", "-DCMAKE_BUILD_TYPE=Release"
-                    cppFlags "-frtti -fexceptions -fsigned-char" //debug chay dong nay
+                    arguments "-DCMAKE_FIND_ROOT_PATH=", "-DANDROID_STL=c++_static", "-DANDROID_TOOLCHAIN=clang", "-DANDROID_ARM_NEON=TRUE", "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_BUILD_PARALLEL_LEVEL=1", "-DCMAKE_JOB_POOLS=compile=1", "-DCMAKE_JOB_POOL_COMPILE=compile"
+                    cppFlags "-frtti -fexceptions -fsigned-char -g0" //debug chay dong nay
                 }
             }
         }
@@ -64,6 +64,25 @@ android {
         java.srcDir "src"
         res.srcDir "res"
         manifest.srcFile "AndroidManifest.xml"
+        assets {
+            srcDir "../../Resources"
+            include "Shaders/**"
+            include "shaders/**"
+            include "fonts/**"
+        }
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+        resources {
+            excludes += [
+                "META-INF/*.kotlin_module",
+                "META-INF/LICENSE*",
+                "META-INF/NOTICE*"
+            ]
+        }
     }
 
     externalNativeBuild {
@@ -118,6 +137,37 @@ android {
                 ndkBuild {
                     arguments 'NDK_BUILD_TYPE=1'
                 }
+            }
+        }
+    }
+}
+
+
+tasks.matching { task ->
+    task.name.startsWith("merge") && task.name.endsWith("Assets")
+}.configureEach { task ->
+    task.doLast {
+        task.outputs.files.files.each { output ->
+            if (output.isDirectory()) {
+                def removeEntry
+                removeEntry = { File entry ->
+                    if (entry.isDirectory()) {
+                        entry.listFiles()?.each { child -> removeEntry(child) }
+                        if (entry.listFiles() != null && entry.listFiles().length == 0) {
+                            entry.delete()
+                        }
+                    } else {
+                        def relativePath = output.toPath().relativize(entry.toPath()).toString().replace('\\', '/')
+                        def keep = relativePath.startsWith("Shaders/") ||
+                                   relativePath.startsWith("shaders/") ||
+                                   relativePath.startsWith("fonts/")
+                        if (!keep) {
+                            entry.delete()
+                        }
+                    }
+                }
+
+                output.listFiles()?.each { entry -> removeEntry(entry) }
             }
         }
     }

@@ -44,6 +44,17 @@ bool Klogin_f_VN::init()
 	}
 	_one = false;
 
+	// Offline build skips KUpdateLayerVN::init(), so initialize language/font
+	// fallbacks here instead of passing an empty font path to Cocos.
+	language_mobile = "string_vn.xml";
+	language_Btn = "btn_string_vn.xml";
+	if (_language_FontPath.empty())
+		_language_FontPath = "fonts/Roboto-Regular.ttf";
+	if (_language_FontPath2.empty())
+		_language_FontPath2 = "fonts/RobotoCondensed-Regular.ttf";
+	if (m_SDcardDirPath.empty())
+		m_SDcardDirPath = FileUtils::getInstance()->getWritablePath();
+
 #ifdef WIN32
 	TCHAR szExePath[MAX_PATH + 1] = { 0 };
 	KPIGetExePath(szExePath, MAX_PATH); //程序运行的目录
@@ -182,11 +193,17 @@ bool Klogin_f_VN::init()
 		Texture2D* pSelectedTexture = Director::getInstance()->getTextureCache()->isFileExist(nSprFilePath);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 2);
 		Texture2D* pDisabledTexture = Director::getInstance()->getTextureCache()->isFileExist(nSprFilePath);
-		pLoginItem = MenuItemImage::createWithTexture(pNormalTexture, pSelectedTexture, NULL ,this,menu_selector(Klogin_f_VN::mianLoginCallback) );
-		pLoginItem->setPosition(Vec2(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y + 280));//一个按钮
-		//pLoginItem->setOrderOfArrival(1);
-
-
+		if (pNormalTexture)
+		{
+			pLoginItem = MenuItemImage::createWithTexture(
+				pNormalTexture,
+				pSelectedTexture ? pSelectedTexture : pNormalTexture,
+				pDisabledTexture ? pDisabledTexture : pNormalTexture,
+				this,
+				menu_selector(Klogin_f_VN::mianLoginCallback));
+			if (pLoginItem)
+				pLoginItem->setPosition(Vec2(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y + 280));
+		}
 	}
 	//系统选项
 	nFrams = 0;
@@ -203,12 +220,17 @@ bool Klogin_f_VN::init()
 		Texture2D* pSelectedTexture = Director::getInstance()->getTextureCache()->isFileExist(nSprFilePath);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 2);
 		Texture2D* pDisabledTexture = Director::getInstance()->getTextureCache()->isFileExist(nSprFilePath);
-		pGameConfigItem = MenuItemImage::createWithTexture(
-			pNormalTexture,
-			pDisabledTexture,
-			pSelectedTexture, this, menu_selector(Klogin_f_VN::mianCancelCallback));
-		pGameConfigItem->setPosition(Vec2(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y + 230));//一个按钮
-		//pGameConfigItem->setOrderOfArrival(1);
+		if (pNormalTexture)
+		{
+			pGameConfigItem = MenuItemImage::createWithTexture(
+				pNormalTexture,
+				pSelectedTexture ? pSelectedTexture : pNormalTexture,
+				pDisabledTexture ? pDisabledTexture : pNormalTexture,
+				this,
+				menu_selector(Klogin_f_VN::mianCancelCallback));
+			if (pGameConfigItem)
+				pGameConfigItem->setPosition(Vec2(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y + 230));
+		}
 	}
 	//注册帐号
 	nFrams = 0;
@@ -225,12 +247,17 @@ bool Klogin_f_VN::init()
 		Texture2D* pSelectedTexture = Director::getInstance()->getTextureCache()->isFileExist(nSprFilePath);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 2);
 		Texture2D* pDisabledTexture = Director::getInstance()->getTextureCache()->isFileExist(nSprFilePath);
-		pOpenRepItem = MenuItemImage::createWithTexture(
-			pNormalTexture,
-			pDisabledTexture,
-			pSelectedTexture, this, menu_selector(Klogin_f_VN::accRegCallback));
-		pOpenRepItem->setPosition(Vec2(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y + 120));//一个按钮
-		//pOpenRepItem->setOrderOfArrival(1);
+		if (pNormalTexture)
+		{
+			pOpenRepItem = MenuItemImage::createWithTexture(
+				pNormalTexture,
+				pSelectedTexture ? pSelectedTexture : pNormalTexture,
+				pDisabledTexture ? pDisabledTexture : pNormalTexture,
+				this,
+				menu_selector(Klogin_f_VN::accRegCallback));
+			if (pOpenRepItem)
+				pOpenRepItem->setPosition(Vec2(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y + 120));
+		}
 	}
 	//退出游戏
 	nFrams = 0;
@@ -247,29 +274,35 @@ bool Klogin_f_VN::init()
 		Texture2D* pSelectedTexture = Director::getInstance()->getTextureCache()->isFileExist(nSprFilePath);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 2);
 		Texture2D* pDisabledTexture = Director::getInstance()->getTextureCache()->isFileExist(nSprFilePath);
-		pCancelItem = MenuItemImage::createWithTexture(
-			pNormalTexture,
-			pDisabledTexture,
-			pSelectedTexture, this, menu_selector(Klogin_f_VN::mExit));
-		pCancelItem->setPosition(Vec2(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y + 400));//一个按钮
-		//pCancelItem->setOrderOfArrival(1);
+		if (pNormalTexture)
+		{
+			pCancelItem = MenuItemImage::createWithTexture(
+				pNormalTexture,
+				pSelectedTexture ? pSelectedTexture : pNormalTexture,
+				pDisabledTexture ? pDisabledTexture : pNormalTexture,
+				this,
+				menu_selector(Klogin_f_VN::mExit));
+			if (pCancelItem)
+				pCancelItem->setPosition(Vec2(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y + 400));
+		}
 	}
 
 
-
-	if (Login && Cancel)
+	pMenu = MenuVN::create();
+	if (pMenu)
 	{
-		pMenu = MenuVN::create(pLoginItem, pGameConfigItem, pOpenRepItem, pCancelItem, NULL);
-
-		pMenu->alignItemsVertically();     //设置为竖排排列
-		pMenu->alignItemsVerticallyWithPadding(10);//指定间隔
-		pMenu->setPosition(Vec2(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y - 100));//CCPointMake(0,0)
-		m_sprCount++;
-		//this->addChild(pMenu,2,m_sprCount);
+		if (pLoginItem) pMenu->addChild(pLoginItem);
+		if (pGameConfigItem) pMenu->addChild(pGameConfigItem);
+		if (pOpenRepItem) pMenu->addChild(pOpenRepItem);
+		if (pCancelItem) pMenu->addChild(pCancelItem);
+		pMenu->alignItemsVertically();
+		pMenu->alignItemsVerticallyWithPadding(10);
+		pMenu->setPosition(Vec2(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y - 100));
 		mainlayer->addChild(pMenu, 0);
+		m_sprCount++;
 		this->addChild(mainlayer, 2, m_sprCount);
 	}
-	else
+	if (!pMenu)
 	{
 		this->addChild(KuiWarnInfoVN::ccMessageBox_new("Lỗi phiên bản không tương thích vui lòng báo BQT", "", 4), ORDER_UI_DIALOD, OBJ_NODE_WARNING);
 	}
@@ -347,15 +380,27 @@ bool Klogin_f_VN::init()
 	else
 		bgSprite = Sprite::create("login_bg.png");//登陆背景
 
-	bgSprite->setPosition(Vec2(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y));
-	float winw = visibleSize.width;   //获取屏幕宽度
-	float winh = visibleSize.height;  //获取屏幕高度
-	float spx = bgSprite->getTextureRect().getMaxX();
-	float spy = bgSprite->getTextureRect().getMaxY();
-	bgSprite->setScaleX(winw / spx); //设置精灵宽度缩放比例
-	bgSprite->setScaleY(winh / spy);
-	m_sprCount++;
-	this->addChild(bgSprite, 0, m_sprCount);
+	if (bgSprite)
+	{
+		bgSprite->setPosition(Vec2(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y));
+		float winw = visibleSize.width;
+		float winh = visibleSize.height;
+		float spx = bgSprite->getTextureRect().getMaxX();
+		float spy = bgSprite->getTextureRect().getMaxY();
+		if (spx > 0.0f && spy > 0.0f)
+		{
+			bgSprite->setScaleX(winw / spx);
+			bgSprite->setScaleY(winh / spy);
+		}
+		m_sprCount++;
+		this->addChild(bgSprite, 0, m_sprCount);
+	}
+	else
+	{
+		auto fallbackBg = LayerColor::create(Color4B(20, 28, 38, 255));
+		fallbackBg->setContentSize(visibleSize);
+		this->addChild(fallbackBg, 0);
+	}
 
 
 	SPRFRAMSINFO nSprInfo;
@@ -410,11 +455,17 @@ bool Klogin_f_VN::init()
 
 	char nTempChar[128];
 	t_sprintf(nTempChar, "Số hiệu phiên bản: %s", CXmlStream::GetStringByKeyFromFile(language_mobile.c_str(), "CLIENT_UI_PHIENBAN"));
-	Label *PhienBan = Label::createWithTTF(nTempChar , _language_FontPath, 18);
-	PhienBan->setPosition(visibleSize.width / 2,  visibleSize.height - 50);
-	PhienBan->enableOutline(Color4B::BLACK,1);
-	PhienBan->setColor(Color3B::GREEN);
-	this->addChild(PhienBan,1);
+	if (FileUtils::getInstance()->isFileExist(_language_FontPath))
+	{
+		Label* PhienBan = Label::createWithTTF(nTempChar, _language_FontPath, 18);
+		if (PhienBan)
+		{
+			PhienBan->setPosition(visibleSize.width / 2, visibleSize.height - 50);
+			PhienBan->enableOutline(Color4B::BLACK, 1);
+			PhienBan->setColor(Color3B::GREEN);
+			this->addChild(PhienBan, 1);
+		}
+	}
 
 
 	return true;

@@ -128,6 +128,8 @@ bool AppDelegate::applicationDidFinishLaunching() {
             if (utfPath) {
                 externalFilesRoot = utfPath;
                 g_SetRootPath(const_cast<char*>(utfPath));
+                m_SDcardDirPath = externalFilesRoot + "/";
+                m_SDcardDirPathNoLine = externalFilesRoot;
                 externalFilesMethod.env->ReleaseStringUTFChars(path, utfPath);
             }
             externalFilesMethod.env->DeleteLocalRef(path);

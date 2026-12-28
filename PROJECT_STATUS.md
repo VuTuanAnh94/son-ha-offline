@@ -4,8 +4,19 @@
 - **Package Name / Application ID:** `com.sonha.offline`
 - **Tên tệp APK xuất ra:** `SonHaOffline-debug.apk`
 - **Nền tảng:** Cocos2d-x 3.17.2 (C++11, Lua runtime nội bộ) + Android (Gradle 8.7, AGP 8.5.0, NDK 25.2.9519653, CMake 3.30.5, SDK Platform 34).
-- **Kiến trúc hỗ trợ (ABI):** Giữ nguyên đầy đủ `arm64-v8a`, `armeabi-v7a`, `x86` để chạy mượt trên cả điện thoại đời mới, thiết bị cấu hình yếu 32-bit và trình giả lập PC.
-- **Công cụ phát triển:** VS Code + GitHub Copilot (AI mặc định của VS Code).
+- **Kiến trúc hỗ trợ (ABI):** Tối ưu còn `arm64-v8a`, `armeabi-v7a`; bỏ `x86` khỏi APK để giảm dung lượng.
+- **Công cụ phát triển:** VS Code + PowerShell + GitHub Copilot (AI mặc định của VS Code).
+
+## CẬP NHẬT NGÀY 28/12/2026
+1. **Khôi phục môi trường phát triển:**
+   - Đã khôi phục môi trường làm việc trên **VS Code + PowerShell**.
+   - Đã cài đặt **JDK 17 LTS** và cố định `org.gradle.java.home=C:/Program Files/Eclipse Adoptium/jdk-17.0.21.10002-hotspot` trong `proj.android/gradle.properties`, khắc phục lỗi Java 25 với class file major version 69.
+2. **Cấu hình chống tràn RAM và tối ưu dung lượng APK (~45MB):**
+   - Giới hạn Gradle ở `-Xmx1536m`, `org.gradle.workers.max=2`, `org.gradle.parallel=false`.
+   - CMake dùng `CMAKE_JOB_POOLS=compile=1` và `CMAKE_JOB_POOL_COMPILE=compile` để giới hạn biên dịch C++.
+   - Tắt debug symbols bằng `cppFlags "-g0"`; giới hạn ABI ở `armeabi-v7a:arm64-v8a`.
+   - Lọc task `merge*Assets` để chỉ giữ thư mục `shaders` và `fonts` trong APK.
+   - Cập nhật `.vscode/settings.json` loại trừ `.cxx`, thư mục build và `Resources` khỏi file watcher/search; dùng IntelliSense engine `Tag Parser`.
 
 ---
 
@@ -31,14 +42,19 @@
 ---
 
 ## 2. VIỆC CẦN LÀM TIẾP THEO (CHƯA TRIỂN KHAI)
-1. **Kiểm thử luồng vào game sau khi giải nén `data.zip`:**
+1. **Test APK đã tối ưu trên giả lập Android:**
+   - Kiểm tra APK debug sau build, dung lượng mục tiêu khoảng **~45MB** và khả năng khởi chạy trên ABI `armeabi-v7a:arm64-v8a`.
+   - Kiểm tra tài nguyên `shaders`, `fonts` và luồng nạp tài nguyên `.pak` từ thư mục dữ liệu ứng dụng.
+2. **Fix lỗi crash màn hình `Klogin_f_VN`:**
+   - Điều tra crash/kết nối màn hình đăng nhập `Klogin_f_VN`, sửa luồng khởi tạo UI và kiểm thử lại trên giả lập.
+3. **Kiểm thử luồng vào game sau khi giải nén `data.zip`:**
    - Giải nén nội dung bên trong `Resources/` vào `/storage/emulated/0/Android/data/com.sonha.offline/files/` trên giả lập/điện thoại và test đăng nhập, tạo nhân vật, kiểm tra file `/storage/emulated/0/Download/SonHaOffline/offline_save.db`.
-2. **Tự động tải gói tài nguyên lần đầu (`KUpdateLayerVN.cpp`):**
+4. **Tự động tải gói tài nguyên lần đầu (`KUpdateLayerVN.cpp`):**
    - Chia nhỏ tài nguyên `.pak` thành các gói `.zip` dưới 2GB (lưu trên GitHub Releases) và cấu hình `KUpdateLayerVN.cpp` tải tuần tự (tải → giải nén vào `/Android/data/com.sonha.offline/files/` → xóa file zip tạm) ở lần mở game đầu tiên.
-3. **Mở rộng logic Gameplay trong `OfflineServer.cpp`:**
+5. **Mở rộng logic Gameplay trong `OfflineServer.cpp`:**
    - Xử lý di chuyển (`c2s_npcwalk`, `c2s_npcrun`) và tự động lưu tọa độ/trạng thái xuống `offline_save.db`.
    - Đọc dữ liệu quái vật/vật phẩm từ `setting.pak` (`KNpcTemplate`, `KItemGenerator`), xử lý đánh quái (`c2s_npcskill`), tính sát thương, cộng kinh nghiệm, lên cấp và rớt đồ (`s2c_objadd`).
-4. **Xây dựng hệ thống 100 World Bots & Chiêu mộ Đồng Hành:**
+6. **Xây dựng hệ thống 100 World Bots & Chiêu mộ Đồng Hành:**
    - Tạo bảng `world_bots` trong `offline_save.db` khởi tạo sẵn **100 bot tên tiếng Việt không dấu ngẫu nhiên**, đủ 10 môn phái, 5 hệ ngũ hành, cấp độ tịnh tiến theo người chơi.
    - Phân bổ 100 bot rải đều tại thành thị (bày bán, chạy quanh NPC), bãi luyện công và Tống Kim; áp dụng cơ chế lọc tầm nhìn (**AOI**) chỉ gửi gói tin hiển thị cho tối đa 15–20 bot đứng gần màn hình người chơi để không gây giật lag trên máy yếu.
    - Cho phép người chơi chiêu mộ tối đa 3–4 bot từ danh sách 100 bot (bằng Vạn/Xu) làm **Đồng Hành** đi theo tổ đội qua mọi bản đồ, tự động buff hỗ trợ và đánh quái/boss.

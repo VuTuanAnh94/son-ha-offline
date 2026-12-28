@@ -9,6 +9,10 @@ proj.android/build/
 proj.android/.gradle/
 proj.android/app/.cxx/
 proj.android/local.properties
+**/.gradle/
+**/.cxx/
+**/build/
+**/local.properties
 bin/
 obj/
 libs/
