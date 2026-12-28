@@ -14,11 +14,13 @@
 #endif
 
 #include <gameui/KuiOptions.h>
+#include <cstdint>
 
 extern iCoreShell* g_pCoreShell;
 extern KImageStore2 m_ImageStore;
 
 extern  KClientCallback g_ClientCallback;
+static bool g_loginScreenActionInProgress = false;
 
 Scene* Klogin_f_VN::scene()
 {
@@ -42,6 +44,7 @@ bool Klogin_f_VN::init()
 	{
 		return false;
 	}
+	g_loginScreenActionInProgress = false;
 	_one = false;
 
 	// Offline build skips KUpdateLayerVN::init(), so initialize language/font
@@ -186,7 +189,7 @@ bool Klogin_f_VN::init()
 	if (Login)
 	{
 		char nSprFilePath[64] = { 0 };
-		unsigned long nFielpahtdwid = g_FileName2Id(nSprName);//这个市用来标记缓存的 不需要转换编码
+		uint32_t nFielpahtdwid = g_FileName2Id(nSprName);//这个市用来标记缓存的 不需要转换编码
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 0);
 		Texture2D* pNormalTexture = Director::getInstance()->getTextureCache()->isFileExist(nSprFilePath);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 1);
@@ -213,7 +216,7 @@ bool Klogin_f_VN::init()
 	if (GameConfig)
 	{
 		char nSprFilePath[64] = { 0 };
-		unsigned long nFielpahtdwid = g_FileName2Id(nSprName);
+		uint32_t nFielpahtdwid = g_FileName2Id(nSprName);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 0);
 		Texture2D* pNormalTexture = Director::getInstance()->getTextureCache()->isFileExist(nSprFilePath);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 1);
@@ -240,7 +243,7 @@ bool Klogin_f_VN::init()
 	if (Rep)
 	{
 		char nSprFilePath[64] = { 0 };
-		unsigned long nFielpahtdwid = g_FileName2Id(nSprName);
+		uint32_t nFielpahtdwid = g_FileName2Id(nSprName);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 0);
 		Texture2D* pNormalTexture = Director::getInstance()->getTextureCache()->isFileExist(nSprFilePath);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 1);
@@ -267,7 +270,7 @@ bool Klogin_f_VN::init()
 	if (Cancel)
 	{
 		char nSprFilePath[64] = { 0 };
-		unsigned long nFielpahtdwid = g_FileName2Id(nSprName);
+		uint32_t nFielpahtdwid = g_FileName2Id(nSprName);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 0);
 		Texture2D* pNormalTexture = Director::getInstance()->getTextureCache()->isFileExist(nSprFilePath);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 1);
@@ -434,7 +437,7 @@ bool Klogin_f_VN::init()
 		this->addChild(ySprite, 2, m_sprCount);
 		char nySprFilePath[64] = { 0 };
 		Animation* animation = Animation::create();//创建一个动画
-		unsigned long nFielpahtdwid = g_FileName2Id(nSprName);
+		uint32_t nFielpahtdwid = g_FileName2Id(nSprName);
 		for (int i = 0; i < nFrams; i++)
 		{
 			t_sprintf(nySprFilePath, "%u-%d", nFielpahtdwid, i);
@@ -474,6 +477,9 @@ bool Klogin_f_VN::init()
 
 void Klogin_f_VN::mianLoginCallback(CCObject* pSender)
 {
+	if (g_loginScreenActionInProgress)
+		return;
+	g_loginScreenActionInProgress = true;
 	//开始检测是否配套客户端	
 	KIniFile _mver;
 	if (_mver.Load("\\settings\\ver\\xfsverjx.ini"))
@@ -487,6 +493,7 @@ void Klogin_f_VN::mianLoginCallback(CCObject* pSender)
 		}
 		else
 		{
+			g_loginScreenActionInProgress = false;
 			char nTempChar[128];
 			ZeroMemory(nTempChar, sizeof(nTempChar));
 		//	_mver.GetString("CilentVer", "mobileinfo", UTEXT("请下载最新app版本", 1).c_str(), nTempChar, sizeof(nTempChar));
@@ -498,6 +505,7 @@ void Klogin_f_VN::mianLoginCallback(CCObject* pSender)
 	}
 	else 
 	{
+		g_loginScreenActionInProgress = false;
 		//ccMessageBox_new(UTEXT("请下载最新app版本",1).c_str(),UTEXT("提示:",1).c_str());
 		char str[128] = {0};
 		t_sprintf(str, "%s", translate(strCoreInfo["G_TEXT_WRONG_VERSION"].c_str()).c_str());

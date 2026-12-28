@@ -140,6 +140,7 @@ bool KPakList::pFindElemFile(char* pszFileName, XPackElemFileRef& ElemRef)
 //---------------------------------------------------------------------------
 int KPakList::Open(char* pPakListFile,int nKind)
 {
+	g_pPakList = NULL;
 	Close();
 
 	KIniFile IniFile;
@@ -239,12 +240,18 @@ int KPakList::Open(char* pPakListFile,int nKind)
 		}
 	}
 	 IniFile.Clear();
+	if (m_nPakNumber > 0)
+		g_pPakList = this;
+	else
+		g_pPakList = NULL;
 	return m_nPakNumber;
 }
 
 //读取包内的子文件
 int KPakList::ElemFileRead(XPackElemFileRef& ElemRef,void* pBuffer, unsigned uSize)
 {
+	if (!g_pPakList || pBuffer == NULL)
+		return 0;
 	if (ElemRef.nPackIndex >= 0 && ElemRef.nPackIndex < m_nPakNumber)
 		return m_PakFilePtrList[ElemRef.nPackIndex]->XElemFileRead(ElemRef, pBuffer, uSize);
 
@@ -255,6 +262,8 @@ int KPakList::ElemFileRead(XPackElemFileRef& ElemRef,void* pBuffer, unsigned uSi
 //读取spr文件头部或整个spr
 SPRHEAD* KPakList::GetSprHeader(XPackElemFileRef& ElemRef, SPROFFS*& pOffsetTable)
 {
+	if (!g_pPakList)
+		return NULL;
 	if (ElemRef.nPackIndex >= 0 && ElemRef.nPackIndex < m_nPakNumber)
 		return (m_PakFilePtrList[ElemRef.nPackIndex]->GetSprHeader(ElemRef, pOffsetTable));
 	return NULL;
@@ -263,6 +272,8 @@ SPRHEAD* KPakList::GetSprHeader(XPackElemFileRef& ElemRef, SPROFFS*& pOffsetTabl
 //读取按帧压缩的spr的一帧的数据
 SPRFRAME* KPakList::GetSprFrame(int nPackIndex, SPRHEAD* pSprHeader, int nFrame,unsigned int &nSingFrameSize)
 {
+	if (!g_pPakList || pSprHeader == NULL)
+		return NULL;
 	if (nPackIndex >= 0 && nPackIndex < m_nPakNumber)
 		return m_PakFilePtrList[nPackIndex]->GetSprFrame(pSprHeader, nFrame,nSingFrameSize);
 	return NULL;
@@ -270,6 +281,8 @@ SPRFRAME* KPakList::GetSprFrame(int nPackIndex, SPRHEAD* pSprHeader, int nFrame,
 
 bool KPakList::pGetFilePath(char* pszFileName, XPackElemFileRef& ElemRef,int m_converType)
 {
+	if (!g_pPakList)
+		return false;
 	bool bFounded = false;
 	if (pszFileName && pszFileName[0])
 	{

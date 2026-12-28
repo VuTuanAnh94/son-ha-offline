@@ -29,6 +29,7 @@
 #include "vn/gamescence/KUpdateLayerVN.h"
 #include "vn/gameui/Klogin_f_VN.h"
 #include "offline_server/OfflineServer.h"
+#include "extensions/assets-manager/ZipArchive.h"
 //#include "gamescene/KgameWorld.h"
 #include "gamecore/KCore.h"
 //add by tuanln v2
@@ -49,8 +50,28 @@ using namespace CocosDenshion;
 #endif
 
 USING_NS_CC;
+using namespace cocos2d::extension;
 
 static EmbeddedOfflineServer g_offlineServer;
+
+static Scene* createResourceNoticeScene(const std::string& message)
+{
+    auto scene = Scene::create();
+    auto layer = LayerColor::create(Color4B(20, 20, 30, 255));
+    scene->addChild(layer);
+
+    auto label = Label::createWithSystemFont(message, "Arial", 24);
+    if (label)
+    {
+        label->setMaxLineWidth(900);
+        label->setLineBreakWithoutSpace(true);
+        label->setAlignment(TextHAlignment::CENTER);
+        label->setPosition(Vec2(Director::getInstance()->getVisibleSize().width / 2,
+                                Director::getInstance()->getVisibleSize().height / 2));
+        layer->addChild(label);
+    }
+    return scene;
+}
 
 //float  curSalx = 0.52;
 float  curSalx = 0.58;
@@ -143,6 +164,24 @@ bool AppDelegate::applicationDidFinishLaunching() {
 #else
 	director->setDisplayStats(false);
 #endif
+    if (externalFilesRoot.empty())
+    {
+        externalFilesRoot = FileUtils::getInstance()->getWritablePath();
+    }
+    for (std::string::size_type i = 0; i < externalFilesRoot.size(); ++i)
+    {
+        if (externalFilesRoot[i] == '\\')
+            externalFilesRoot[i] = '/';
+    }
+    while (externalFilesRoot.size() > 1 &&
+           externalFilesRoot[externalFilesRoot.size() - 1] == '/')
+    {
+        externalFilesRoot.erase(externalFilesRoot.size() - 1);
+    }
+    m_SDcardDirPath = externalFilesRoot + "/";
+    m_SDcardDirPathNoLine = externalFilesRoot;
+    g_SetRootPath(const_cast<char*>(externalFilesRoot.c_str()));
+    FileUtils::getInstance()->addSearchPath(externalFilesRoot, true);
 
 	//CCRANDOM_0_1();
     // set FPS. the default value is 1.0/60 if you don't call this
@@ -210,6 +249,58 @@ bool AppDelegate::applicationDidFinishLaunching() {
     //auto scene = KUpdateLayer::scene();
 	//auto scene = HelloWorld::createScene();
     // Offline mode: initialize local PAK packages and enter login directly.
+    bool packageExists =
+        FileUtils::getInstance()->isFileExist(externalFilesRoot + "/package.ini") ||
+        FileUtils::getInstance()->isFileExist(externalFilesRoot + "/data/package.ini");
+    bool dataDirExists =
+        FileUtils::getInstance()->isDirectoryExist(externalFilesRoot + "/data");
+
+    if (!packageExists || !dataDirExists)
+    {
+        std::string zipPath;
+        const char* zipCandidates[] = {
+            "/data.zip",
+            "/sdcard/Download/SonHaOffline/data.zip",
+            "data.zip"
+        };
+
+        for (int i = 0; i < 3; ++i)
+        {
+            std::string candidate;
+            if (i == 0)
+                candidate = externalFilesRoot + zipCandidates[i];
+            else if (i == 1)
+                candidate = zipCandidates[i];
+            else
+                candidate = FileUtils::getInstance()->fullPathForFilename(zipCandidates[i]);
+
+            if (!candidate.empty() &&
+                FileUtils::getInstance()->isFileExist(candidate))
+            {
+                zipPath = candidate;
+                break;
+            }
+        }
+
+        if (!zipPath.empty())
+        {
+            FileUtils::getInstance()->addSearchPath(
+                FileUtils::getInstance()->getWritablePath(), true);
+            static ZipArchive resourceArchive;
+            resourceArchive.startDecompression(zipPath);
+            director->runWithScene(
+                createResourceNoticeScene("Dang giai nen tai nguyen Son Ha Offline..."));
+            return true;
+        }
+
+        std::string instruction =
+            "Thieu tai nguyen Son Ha Offline.\n"
+            "Hay chep data.zip vao /Android/data/com.sonha.offline/files/";
+        director->runWithScene(createResourceNoticeScene(instruction));
+        g_pPakList = NULL;
+        return true;
+    }
+
     char manifestPath[256];
     const char* pakManifests[] = {
         "/package.ini",
@@ -218,6 +309,7 @@ bool AppDelegate::applicationDidFinishLaunching() {
         "data/package.ini",
         "package.ini"
     };
+    bool pakLoaded = false;
     for (int i = 0; i < 5; ++i) {
         if (i < 2 && !externalFilesRoot.empty()) {
             std::snprintf(manifestPath, sizeof(manifestPath),
@@ -229,9 +321,12 @@ bool AppDelegate::applicationDidFinishLaunching() {
             continue;
         }
         if (g_pcPakList.Open(manifestPath) > 0) {
+            pakLoaded = true;
             break;
         }
     }
+    if (!pakLoaded)
+        g_pPakList = NULL;
 
     auto scene = Klogin_f_VN::scene();
     

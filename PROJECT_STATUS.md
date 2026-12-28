@@ -11,17 +11,22 @@
 1. **Khôi phục môi trường phát triển:**
    - Đã khôi phục môi trường làm việc trên **VS Code + PowerShell**.
    - Đã cài đặt **JDK 17 LTS** và cố định `org.gradle.java.home=C:/Program Files/Eclipse Adoptium/jdk-17.0.21.10002-hotspot` trong `proj.android/gradle.properties`, khắc phục lỗi Java 25 với class file major version 69.
-2. **Cấu hình chống tràn RAM và tối ưu dung lượng APK (~45MB):**
+2. **Cấu hình chống tràn RAM và tối ưu dung lượng APK (~40–59MB):**
    - Giới hạn Gradle ở `-Xmx1536m`, `org.gradle.workers.max=2`, `org.gradle.parallel=false`.
    - CMake dùng `CMAKE_JOB_POOLS=compile=1` và `CMAKE_JOB_POOL_COMPILE=compile` để giới hạn biên dịch C++.
    - Tắt debug symbols bằng `cppFlags "-g0"`; giới hạn ABI ở `armeabi-v7a:arm64-v8a`.
    - Lọc task `merge*Assets` để chỉ giữ thư mục `shaders` và `fonts` trong APK.
    - Cập nhật `.vscode/settings.json` loại trừ `.cxx`, thư mục build và `Resources` khỏi file watcher/search; dùng IntelliSense engine `Tag Parser`.
-3. **Đã vá crash SIGSEGV cho cụm màn hình đăng nhập:**
-   - `KloginVN.cpp`: thêm nền dự phòng `LayerColor::create(Color4B(20, 20, 30, 255))` khi thiếu ảnh nền/PAK, guard `bgSprite != nullptr` trước `setPosition()`, `getTextureRect()` và `setScale()`, đồng thời khóa chống bấm đăng nhập liên tục.
-   - `Klogin_f_VN.cpp` và `KuiSelserverVN.cpp`: thêm cờ chống spam nút đăng nhập/chọn server và đổi biến cache ID sang `uint32_t`.
-   - `AppDelegate.cpp`: chuẩn hóa `externalFilesRoot` bằng dấu `/`, fallback sang `getWritablePath()` khi JNI rỗng, ưu tiên thư mục ngoài bằng `FileUtils::addSearchPath(...)`, kiểm tra `package.ini`/thư mục `data` và tìm `data.zip` để tự giải nén hoặc hiển thị hướng dẫn chép dữ liệu.
-   - `KPakList.cpp` và `KPakFile.cpp`: vô hiệu hóa `g_pPakList = nullptr` khi không mở được PAK; bổ sung guard kiểm tra con trỏ PAK, buffer và dữ liệu trước các thao tác đọc.
+   - Đã cố định JDK 17 LTS bằng `org.gradle.java.home`, tránh dùng Java 25 class file major version 69.
+   - Trên giả lập/thiết bị Android, phạm vi APK chỉ giới hạn native ABI `armeabi-v7a` và `arm64-v8a`; tài nguyên nặng `.pak`, `.zip`, âm thanh và dữ liệu bản đồ không đóng gói trực tiếp trong APK.
+3. **Đã vá đầy đủ 7 file C++ chống crash SIGSEGV trên toàn luồng khởi động → đăng nhập → chọn server → chọn nhân vật:**
+   - `AppDelegate.cpp`: chuẩn hóa `externalFilesRoot` sang dấu `/`, ưu tiên thư mục `/storage/emulated/0/Android/data/com.sonha.offline/files/`; fallback sang `FileUtils::getInstance()->getWritablePath()` khi JNI không trả đường dẫn. Gọi `FileUtils::addSearchPath(externalFilesRoot, true)` để tài nguyên ngoài được tìm trước `assets/`, kiểm tra `package.ini`/thư mục `data`, tìm `data.zip` và hiển thị thông báo giải nén/hướng dẫn chép dữ liệu thay vì vào PAK rỗng.
+   - `KPakList.cpp`: khi `Open(...)` không load được PAK hoặc không có PAK hợp lệ, gán `g_pPakList = nullptr`, không để pointer trỏ tới danh sách PAK rỗng. Bổ sung guard tại `ElemFileRead`, `GetSprHeader`, `GetSprFrame` và `pGetFilePath`.
+   - `KPakFile.cpp`: bổ sung guard cho PAK pointer, buffer đọc và các hàm truy xuất PAK; khi PAK chưa mở hoặc rỗng, trả về false/0 thay vì dereference con trỏ không hợp lệ.
+   - `Klogin_f_VN.cpp`: thêm cờ khóa chống bấm nút đăng nhập liên tục, giữ luồng callback chỉ chuyển server một lần và chuyển các biến cache ID trong màn hình này sang `uint32_t`.
+   - `KloginVN.cpp`: guard `bgSprite != nullptr` trước `setPosition()`, `getTextureRect()` và `setScale()` tại vùng nền login; khi thiếu ảnh trong PAK lẫn `login_bg.png`, tạo nền dự phòng `LayerColor::create(Color4B(20, 20, 30, 255))`; thêm khóa chống gửi `c2s_login` liên tục.
+   - `KuiSelserverVN.cpp`: thêm cờ `_g_serverSelectionInProgress` để khóa thao tác chọn server nhiều lần tới `127.0.0.1:56722`, tránh tạo socket/callback trùng lặp.
+   - `KuiSelPlayerVN.cpp`: guard `bgSprite != nullptr` trước mọi thao tác với `transence.png` trong `onSuccess()`; kiểm tra kích thước texture trước scale; khi thiếu ảnh chuyển cảnh, tạo nền đen `LayerColor::create(Color4B(0, 0, 0, 255))` rồi mới chuyển sang `KTranSence::scene()`.
 
 ---
 
@@ -46,6 +51,18 @@
    - Kiến trúc server hiện không có world tick loop: socket listen sử dụng `acceptLoop()`, mỗi client được xử lý bằng một `clientLoop()` đọc packet vòng lặp, giải mã và dispatch theo protocol.
    - Sau login thành công, server đồng bộ danh sách nhân vật qua `ROLE_LIST_SYNC` và `TProcessData + RoleBaseInfo`; sau `c2s_dbplayerselect`, server gửi `WORLD_SYNC`, `CURPLAYER_NORMAL_SYNC`, `SKILL_SEND_ALL_SYNC` rồi `CLIENT_SYNC_END`.
    - SQLite `offline_save.db` hiện đã có schema cho `accounts`, `characters`, `character_items`, `character_skills`, `character_tasks` và `companion_bots` trong `OfflineDBManager.cpp`.
+
+## CẤU TRÚC DỮ LIỆU RỜI `data.zip`
+Đường dẫn triển khai chuẩn trên Android là:
+
+- `/sdcard/Android/data/com.sonha.offline/files/` hoặc `/storage/emulated/0/Android/data/com.sonha.offline/files/`
+- Sau khi giải nén thành công, `package.ini` phải nằm ngay thư mục gốc của external files.
+- Một bản sao manifest nên tồn tại tại `data/package.ini`.
+- Toàn bộ file `.pak` và dữ liệu game phải nằm trong thư mục `data/`.
+- Dữ liệu PAK phải giữ nguyên chữ hoa/chữ thường tên thư mục và tên file, phù hợp filesystem Android; ví dụ `Shaders/`, `fonts/`, `ui/`, `data/`, `setting.pak`.
+- Không chép nguyên thư mục `Resources/` bên máy Windows vào APK; APK chỉ đóng gói tối thiểu `shaders` và `fonts`, còn PAK/UI/data nặng được nạp rời.
+- `AppDelegate.cpp` kiểm tra `package.ini` và thư mục `data`, tìm `data.zip` ở external files, `/sdcard/Download/SonHaOffline/data.zip` hoặc assets, sau đó giải nén bằng `ZipArchive` hoặc hiển thị hướng dẫn chép dữ liệu rõ ràng.
+- Nếu ZIP chứa thư mục cha thừa, cần bỏ thư mục cha đó hoặc cấu hình giải nén sao cho kết quả cuối là `.../files/package.ini`, `.../files/data/package.ini` và `.../files/data/*.pak`.
 
 ---
 
@@ -72,7 +89,26 @@
 
 ---
 
-## 3. HƯỚNG DẪN KHÔI PHỤC MÔI TRƯỜNG KHI CHUYỂN SANG MÁY QUÁN NET KHÁC
+## 3. KẾ HOẠCH NGÀY MAI
+1. **Hoàn tất build APK trong PowerShell độc lập:**
+   - Chạy lệnh sau trong thư mục `proj.android`:
+     `.\gradlew :projectdebug:assembleDebug --max-workers=2 --no-daemon --console=plain`
+   - Gói nốt 7 file C++ đã vá: `AppDelegate.cpp`, `KPakList.cpp`, `KPakFile.cpp`, `Klogin_f_VN.cpp`, `KloginVN.cpp`, `KuiSelserverVN.cpp`, `KuiSelPlayerVN.cpp`.
+   - Tận dụng cache `.o/.cpp.o` và CMake cache arm64-v7a/arm64-v8a đã build trước đó; không làm sạch build ngoài ý muốn.
+   - Kiểm tra APK đầu ra `proj.android/app/build/outputs/apk/debug/SonHaOffline-debug.apk`, mục tiêu dung lượng khoảng 40–59MB.
+2. **Cài và test dữ liệu rời trên giả lập Android:**
+   - Cài APK bằng ADB/Android Studio sau khi build arm64-v8a hoàn tất.
+   - Đẩy `data.zip` vào `/sdcard/Android/data/com.sonha.offline/files/` hoặc `/sdcard/Download/SonHaOffline/data.zip`.
+   - Giải nén sao cho `package.ini`, `data/package.ini` và thư mục `data/*.pak` nằm đúng cấu trúc nêu ở mục cấu trúc `data.zip`.
+   - Kiểm tra file SQLite `/storage/emulated/0/Download/SonHaOffline/offline_save.db`; nếu Android SDK 34 không cấp quyền external storage, xác nhận fallback `<app writable>/offline_save.db`.
+   - Theo dõi `adb logcat` cho SIGSEGV, JNI external files, mở PAK/package, kết nối `127.0.0.1:56722`, gửi `c2s_login`, chọn nhân vật và chuyển `KTranSenceVN`/bản đồ chính.
+3. **Chỉ triển khai World Bots và Đồng Hành sau khi map ổn định:**
+   - Thêm `worldTickLoop` chu kỳ 500ms vào Embedded Server và bảo vệ gửi socket bằng `std::mutex`.
+   - Tạo bảng `world_bots` trong SQLite, phân bố 100 Bot theo bản đồ và vị trí, giữ dữ liệu tên/môn phái/ngũ hành/cấp độ/AI.
+   - Bổ sung truy vấn AOI và giới hạn packet hiển thị 15–20 Bot quanh nhân vật.
+   - Kích hoạt đồng bộ `companion_bots` sau `CLIENT_SYNC_END`, giữ bot đi theo, buff hỗ trợ và đánh quái/boss theo trạng thái active.
+
+## 4. HƯỚNG DẪN KHÔI PHỤC MÔI TRƯỜNG KHI CHUYỂN SANG MÁY QUÁN NET KHÁC
 1. Cài **Git**, **VS Code**, **Java JDK 17** (bật `Set JAVA_HOME variable`) và **Android Studio** (cài `Android SDK Platform 34`, `NDK 25.2.9519653`, `CMake 3.30.5`).
 2. Clone dự án từ GitHub:
    `git clone https://github.com`

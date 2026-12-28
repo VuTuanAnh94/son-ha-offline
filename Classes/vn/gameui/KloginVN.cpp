@@ -9,9 +9,11 @@
 #include <gameui/KuiWarnInfo.h>
 #include <vn/gameui/KuiSelPlayerVN.h>
 #include <offline_db/SaveTransferBridge.h>
+#include <cstdint>
 
 extern iCoreShell* g_pCoreShell;
 extern KImageStore2 m_ImageStore;
+static bool g_loginInProgress = false;
 
 CCScene* KloginVN::scene()
 {
@@ -63,7 +65,7 @@ bool KloginVN::init()
 	if (Login)
 	{
 		char nSprFilePath[64] = { 0 };
-		DWORD nFielpahtdwid = g_FileName2Id(nSprName);
+		uint32_t nFielpahtdwid = g_FileName2Id(nSprName);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 0);
 		CCTexture2D* pNormalTexture = CCTextureCache::sharedTextureCache()->isFileExist(nSprFilePath);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 1);
@@ -83,7 +85,7 @@ bool KloginVN::init()
 	if (Cancel)
 	{
 		char nSprFilePath[64] = { 0 };
-		DWORD nFielpahtdwid = g_FileName2Id(nSprName);
+		uint32_t nFielpahtdwid = g_FileName2Id(nSprName);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 0);
 		CCTexture2D* pNormalTexture = CCTextureCache::sharedTextureCache()->isFileExist(nSprFilePath);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 1);
@@ -169,15 +171,27 @@ bool KloginVN::init()
 		bgSprite = Sprite::create("login_bg.png");//登陆背景
 
 
-	bgSprite->setPosition(Vec2(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y));
-	float winw = visibleSize.width;
-	float winh = visibleSize.height;
-	float spx = bgSprite->getTextureRect().getMaxX();
-	float spy = bgSprite->getTextureRect().getMaxY();
-	bgSprite->setScaleX(winw / spx);
-	bgSprite->setScaleY(winh / spy);
-	m_sprCount++;
-	this->addChild(bgSprite, 0, m_sprCount);
+	if (bgSprite != nullptr)
+	{
+		bgSprite->setPosition(Vec2(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y));
+		float winw = visibleSize.width;
+		float winh = visibleSize.height;
+		float spx = bgSprite->getTextureRect().getMaxX();
+		float spy = bgSprite->getTextureRect().getMaxY();
+		if (spx > 0.0f && spy > 0.0f)
+		{
+			bgSprite->setScaleX(winw / spx);
+			bgSprite->setScaleY(winh / spy);
+		}
+		m_sprCount++;
+		this->addChild(bgSprite, 0, m_sprCount);
+	}
+	else
+	{
+		auto fallbackBg = LayerColor::create(Color4B(20, 20, 30, 255));
+		fallbackBg->setContentSize(visibleSize);
+		this->addChild(fallbackBg, 0);
+	}
 
 	t_sprintf(nSprName, "%s", "\\Spr\\Ui3\\登入界面\\界面小动画\\叶子飘过.spr");
 	g_StrLower(nSprName);
@@ -190,7 +204,7 @@ bool KloginVN::init()
 		this->addChild(ySprite, 2, m_sprCount);
 		char nySprFilePath[64] = { 0 };
 		Animation* animation = Animation::create();
-		DWORD nFielpahtdwid = g_FileName2Id(nSprName);
+		uint32_t nFielpahtdwid = g_FileName2Id(nSprName);
 		for (int i = 0; i < nFrams; i++)
 		{
 			t_sprintf(nySprFilePath, "%u-%d", nFielpahtdwid, i);
@@ -350,6 +364,9 @@ void KloginVN::importSaveCallback(CCObject* pSender)
 
 void KloginVN::mianLoginCallback(CCObject* pSender)
 {
+	if (g_loginInProgress)
+		return;
+	g_loginInProgress = true;
 	
 	ui::EditBox* AccNode = (ui::EditBox*)this->getChildByTag(1000);
 	ui::EditBox* PasNode = (ui::EditBox*)this->getChildByTag(999);
@@ -363,6 +380,7 @@ void KloginVN::mianLoginCallback(CCObject* pSender)
 
 		if (strAcc.length() > 16 || strAcc.length() <= 0 || strPas.length() > 16 || strPas.length() <= 0)
 		{
+			g_loginInProgress = false;
 			char str[128] = { 0 };
 			t_sprintf(str, "%s", translate(strCoreInfo["G_LOGIN_INVALID_MIN"].c_str()).c_str());
 			this->addChild(KuiWarnInfo::ccMessageBox_new(str), ORDER_UI_DIALOD, OBJ_NODE_WARNING);
@@ -400,6 +418,7 @@ void KloginVN::mianLoginCallback(CCObject* pSender)
 
 		if (spaceNum > 0 || chineseNum > 0 || other > 0 )//|| letter > 0
 		{//空格 中文 特殊字符 大写字母
+			g_loginInProgress = false;
 			char str[128] = { 0 };
 			t_sprintf(str, "%s", translate(strCoreInfo["G_LOGIN_INVALID_STRING"].c_str()).c_str());
 			this->addChild(KuiWarnInfo::ccMessageBox_new(str), ORDER_UI_DIALOD, OBJ_NODE_WARNING);
@@ -410,6 +429,7 @@ void KloginVN::mianLoginCallback(CCObject* pSender)
 	}
 	else
 	{
+		g_loginInProgress = false;
 		char str[128] = { 0 };
 		t_sprintf(str, "%s", translate(strCoreInfo["G_TEXT_ERROR"].c_str()).c_str());
 		this->addChild(KuiWarnInfo::ccMessageBox_new(str), ORDER_UI_DIALOD, OBJ_NODE_WARNING);
@@ -438,6 +458,7 @@ void KloginVN::mianLoginCallback(CCObject* pSender)
 	{
 		if (m_ClientChoices.nServerRegionIndex <= 0)
 		{
+			g_loginInProgress = false;
 			char str[128] = { 0 };
 			t_sprintf(str, "%s", translate(strCoreInfo["G_LOGIN_INVALID_SERVER"].c_str()).c_str());
 			this->addChild(KuiWarnInfo::ccMessageBox_new(str), ORDER_UI_DIALOD, OBJ_NODE_WARNING);
@@ -483,6 +504,7 @@ void KloginVN::mianLoginCallback(CCObject* pSender)
 		// if (!nAcclient->SendMsg(Buff, sizeof(KLoginAccountInfo) + PROTOCOL_MSG_SIZE))
 		if (!nAcclient->SendPackToServer(Buff, sizeof(KLoginAccountInfo) + PROTOCOL_MSG_SIZE))  //sizeof(KLoginAccountInfo) + PROTOCOL_MSG_SIZE
 		{
+			g_loginInProgress = false;
 			if (nAcclient)
 			{
 				nAcclient->Cleanup();
@@ -500,5 +522,6 @@ void KloginVN::mianLoginCallback(CCObject* pSender)
 
 
 void KloginVN::loadSuccess() {
+	g_loginInProgress = false;
 	CCDirector::sharedDirector()->replaceScene(KuiSelPlayerVN::scene());
 }

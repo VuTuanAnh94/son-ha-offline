@@ -6,6 +6,9 @@
 #include <vn/gameui/Klogin_f_VN.h>
 #include <gamescene/KgameWorld.h>
 #include <vn/gameui/KuiWarnInfoVN.h>
+#include <cstdint>
+
+static bool g_serverSelectionInProgress = false;
 
 CCScene* KuiSelserverVN::scene()
 {
@@ -26,6 +29,7 @@ bool KuiSelserverVN::init()
 {
 	if (!CCLayer::init())
 		return false;
+	g_serverSelectionInProgress = false;
 
 	setTouchEnabled(true);
 	this->scheduleUpdate();  //���µ��ú���
@@ -130,7 +134,7 @@ bool KuiSelserverVN::init()
 
 		char nySprFilePath[64] = { 0 };
 		CCAnimation* animation = CCAnimation::create();//����һ������
-		DWORD nFielpahtdwid = g_FileName2Id(nSprName);
+		uint32_t nFielpahtdwid = g_FileName2Id(nSprName);
 		for (int i = 0; i < nFrams; i++)
 		{
 			t_sprintf(nySprFilePath, "%u-%d", nFielpahtdwid, i);
@@ -177,7 +181,7 @@ bool KuiSelserverVN::init()
 	if (Cancel)
 	{
 		char nSprFilePath[64] = { 0 };
-		DWORD nFielpahtdwid = g_FileName2Id(nSprName);
+		uint32_t nFielpahtdwid = g_FileName2Id(nSprName);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 0);
 		Texture2D* pNormalTexture = CCTextureCache::sharedTextureCache()->isFileExist(nSprFilePath);
 		t_sprintf(nSprFilePath, "%u-%d", nFielpahtdwid, 1);
@@ -332,6 +336,9 @@ void KuiSelserverVN::onServerButtonClicked(Ref* sender)
 
 void KuiSelserverVN::selServerCallBack(int _nRegNoIndex, int _nSerNoIndex, int _nMapidx)
 {
+	if (g_serverSelectionInProgress)
+		return;
+	g_serverSelectionInProgress = true;
 	char str[128] = { 0 };
 	this->addChild(KuiWarnInfo::ccMessageBox_new("Đang kết nối đến máy chủ"), ORDER_UI_DIALOD, OBJ_NODE_WARNING);
 
@@ -352,6 +359,7 @@ void KuiSelserverVN::selServerCallBack(int _nRegNoIndex, int _nSerNoIndex, int _
 		}
 
 		nAcclient->Cleanup();
+		g_serverSelectionInProgress = false;
 		m_bIsClientConnecting = false;
 		nAcclient->setBreakTheead(true);
 		this->addChild(KuiWarnInfo::ccMessageBox_new(
@@ -361,6 +369,7 @@ void KuiSelserverVN::selServerCallBack(int _nRegNoIndex, int _nSerNoIndex, int _
 			OBJ_NODE_WARNING);
 		return;
 	}
+	g_serverSelectionInProgress = false;
 
 	//	CCMenuItemLabel *nCerBox  = (CCMenuItemLabel * )menuItem;
 	KIniFile nClentMak;

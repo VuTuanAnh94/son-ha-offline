@@ -383,15 +383,26 @@ void KuiSelPlayerVN::onSuccess() {
 //#ifndef WIN32
 //#endif
 
-	CCSprite *bgSprite=CCSprite::create("transence.png");//???????
-	bgSprite->setPosition(ccp(visibleSize.width/2 + origin.x, visibleSize.height/2 + origin.y));
-	float winw = visibleSize.width;   //?????????
-	float winh = visibleSize.height;  //?????????
-	float spx  = bgSprite->getTextureRect().getMaxX();
-	float spy  = bgSprite->getTextureRect().getMaxY();
-	bgSprite->setScaleX(winw/spx); //????????????????
-	bgSprite->setScaleY(winw/spx);
-	this->addChild(bgSprite,0,1009);
+	CCSprite *bgSprite = CCSprite::create("transence.png");//???????
+	if (bgSprite != nullptr)
+	{
+		bgSprite->setPosition(ccp(visibleSize.width/2 + origin.x, visibleSize.height/2 + origin.y));
+		float winw = visibleSize.width;   //?????????
+		float spx  = bgSprite->getTextureRect().getMaxX();
+		float spy  = bgSprite->getTextureRect().getMaxY();
+		if (spx > 0.0f && spy > 0.0f)
+		{
+			bgSprite->setScaleX(winw/spx); //????????????????
+			bgSprite->setScaleY(winw/spx);
+		}
+		this->addChild(bgSprite,0,1009);
+	}
+	else
+	{
+		auto fallbackBg = LayerColor::create(Color4B(0, 0, 0, 255));
+		fallbackBg->setContentSize(visibleSize);
+		this->addChild(fallbackBg, 0);
+	}
 	
     //Director::getInstance()->replaceScene(KgameWorld::scene());
 //fix toi uu

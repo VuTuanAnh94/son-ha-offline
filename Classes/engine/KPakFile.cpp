@@ -257,6 +257,8 @@ BOOL KPakFile::Open(char* pszFileName,int m_converType)
 {
 	if (pszFileName == NULL || pszFileName[0] == 0)
 		return false;
+	if (!g_pPakList && m_nPakFileMode != 0)
+		return false;
 	bool bOk = false;
 	Close();
 	if (m_nPakFileMode == 0)	//0=优先从磁盘读取
@@ -285,7 +287,8 @@ BOOL KPakFile::Open(char* pszFileName,int m_converType)
 //---------------------------------------------------------------------------
 DWORD KPakFile::Read(void* pBuffer, unsigned int uSize)
 {
-
+	if (!g_pPakList || pBuffer == NULL)
+		return 0;
 //#ifndef _SERVER
 	if (m_PackRef.nPackIndex >= 0)  //包中  INI文件
 	{
@@ -456,6 +459,8 @@ void KPakFile::Close()
 //---------------------------------------------------------------------------
 DWORD KPakFile::ReadPak(PVOID pBuffer, DWORD dwSize)
 {
+	if (!g_pPakList)
+		return 0;
 	KAutoMutex AutoMutex(g_pPakList->GetMutexPtr());
 
 	// 如果是包中文件就从包中读
@@ -543,6 +548,8 @@ DWORD KPakFile::ReadPak(PVOID pBuffer, DWORD dwSize)
 //---------------------------------------------------------------------------
 DWORD KPakFile::SeekPak(long lOffset, DWORD dwMethod)
 {
+	if (!g_pPakList)
+		return 0;
 	KAutoMutex AutoMutex(g_pPakList->GetMutexPtr());
 
 	if (m_nPackage < 0)
