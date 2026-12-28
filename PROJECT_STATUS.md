@@ -8,6 +8,12 @@
 - **Công cụ phát triển:** VS Code + PowerShell + GitHub Copilot (AI mặc định của VS Code).
 
 ## CẬP NHẬT NGÀY 28/12/2026
+4. **APK build nhẹ đã hoàn tất:**
+   - Đã build thành công `SonHaOffline-debug.apk` bằng JDK 17, arm64-v8a/armeabi-v7a và cấu hình worker thấp.
+   - APK đầu ra kích thước 79,157,259 bytes (~75.49MB).
+   - Bản desktop: `SonHaOffline_2026-12-28_20-58-00.apk`.
+   - Sửa compile lỗi thừa `delete[] zipFileData` trong `ZipArchive.cpp` sau khi chuyển sang mở ZIP trực tiếp bằng `unzOpen`.
+
 1. **Khôi phục môi trường phát triển:**
    - Đã khôi phục môi trường làm việc trên **VS Code + PowerShell**.
    - Đã cài đặt **JDK 17 LTS** và cố định `org.gradle.java.home=C:/Program Files/Eclipse Adoptium/jdk-17.0.21.10002-hotspot` trong `proj.android/gradle.properties`, khắc phục lỗi Java 25 với class file major version 69.

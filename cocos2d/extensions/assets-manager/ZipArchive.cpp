@@ -192,7 +192,6 @@ bool ZipArchive::decompress()
 	}
 
 	unzClose(zipfile);
-	delete[] zipFileData;
 	//_fileUtils->removeFile(zipPath);
 	m_isStart = false;
 
