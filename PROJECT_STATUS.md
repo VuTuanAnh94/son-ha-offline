@@ -17,6 +17,11 @@
    - Tắt debug symbols bằng `cppFlags "-g0"`; giới hạn ABI ở `armeabi-v7a:arm64-v8a`.
    - Lọc task `merge*Assets` để chỉ giữ thư mục `shaders` và `fonts` trong APK.
    - Cập nhật `.vscode/settings.json` loại trừ `.cxx`, thư mục build và `Resources` khỏi file watcher/search; dùng IntelliSense engine `Tag Parser`.
+3. **Đã vá crash SIGSEGV cho cụm màn hình đăng nhập:**
+   - `KloginVN.cpp`: thêm nền dự phòng `LayerColor::create(Color4B(20, 20, 30, 255))` khi thiếu ảnh nền/PAK, guard `bgSprite != nullptr` trước `setPosition()`, `getTextureRect()` và `setScale()`, đồng thời khóa chống bấm đăng nhập liên tục.
+   - `Klogin_f_VN.cpp` và `KuiSelserverVN.cpp`: thêm cờ chống spam nút đăng nhập/chọn server và đổi biến cache ID sang `uint32_t`.
+   - `AppDelegate.cpp`: chuẩn hóa `externalFilesRoot` bằng dấu `/`, fallback sang `getWritablePath()` khi JNI rỗng, ưu tiên thư mục ngoài bằng `FileUtils::addSearchPath(...)`, kiểm tra `package.ini`/thư mục `data` và tìm `data.zip` để tự giải nén hoặc hiển thị hướng dẫn chép dữ liệu.
+   - `KPakList.cpp` và `KPakFile.cpp`: vô hiệu hóa `g_pPakList = nullptr` khi không mở được PAK; bổ sung guard kiểm tra con trỏ PAK, buffer và dữ liệu trước các thao tác đọc.
 
 ---
 
@@ -38,6 +43,9 @@
    - Khởi động tự động trong `AppDelegate.cpp` trên luồng riêng (`std::thread`), lắng nghe tại **`127.0.0.1:56722`**, hỗ trợ header frame 2 byte, handshake cipher `CIPHER_PROTOCOL_TYPE = 0x20` và mã hóa `KSG_DecodeEncode`.
    - Đã xử lý luồng đăng nhập, tạo nhân vật và vào bản đồ Ba Lăng Huyện (Map 53) qua `c2s_login`, `c2s_newplayer`, `c2s_dbplayerselect`, `c2s_ping`.
    - Bỏ qua kiểm tra phiên bản online trong `KUpdateLayerVN.cpp` và trỏ thẳng kết nối máy chủ `KuiSelserverVN.cpp` về `127.0.0.1:56722`.
+   - Kiến trúc server hiện không có world tick loop: socket listen sử dụng `acceptLoop()`, mỗi client được xử lý bằng một `clientLoop()` đọc packet vòng lặp, giải mã và dispatch theo protocol.
+   - Sau login thành công, server đồng bộ danh sách nhân vật qua `ROLE_LIST_SYNC` và `TProcessData + RoleBaseInfo`; sau `c2s_dbplayerselect`, server gửi `WORLD_SYNC`, `CURPLAYER_NORMAL_SYNC`, `SKILL_SEND_ALL_SYNC` rồi `CLIENT_SYNC_END`.
+   - SQLite `offline_save.db` hiện đã có schema cho `accounts`, `characters`, `character_items`, `character_skills`, `character_tasks` và `companion_bots` trong `OfflineDBManager.cpp`.
 
 ---
 
@@ -45,17 +53,20 @@
 1. **Test APK đã tối ưu trên giả lập Android:**
    - Kiểm tra APK debug sau build, dung lượng mục tiêu khoảng **~45MB** và khả năng khởi chạy trên ABI `armeabi-v7a:arm64-v8a`.
    - Kiểm tra tài nguyên `shaders`, `fonts` và luồng nạp tài nguyên `.pak` từ thư mục dữ liệu ứng dụng.
-2. **Fix lỗi crash màn hình `Klogin_f_VN`:**
-   - Điều tra crash/kết nối màn hình đăng nhập `Klogin_f_VN`, sửa luồng khởi tạo UI và kiểm thử lại trên giả lập.
-3. **Kiểm thử luồng vào game sau khi giải nén `data.zip`:**
+2. **Kiểm thử luồng vào game sau khi giải nén `data.zip`:**
    - Giải nén nội dung bên trong `Resources/` vào `/storage/emulated/0/Android/data/com.sonha.offline/files/` trên giả lập/điện thoại và test đăng nhập, tạo nhân vật, kiểm tra file `/storage/emulated/0/Download/SonHaOffline/offline_save.db`.
-4. **Tự động tải gói tài nguyên lần đầu (`KUpdateLayerVN.cpp`):**
+3. **Tự động tải gói tài nguyên lần đầu (`KUpdateLayerVN.cpp`):**
    - Chia nhỏ tài nguyên `.pak` thành các gói `.zip` dưới 2GB (lưu trên GitHub Releases) và cấu hình `KUpdateLayerVN.cpp` tải tuần tự (tải → giải nén vào `/Android/data/com.sonha.offline/files/` → xóa file zip tạm) ở lần mở game đầu tiên.
+4. **Hoàn thiện world simulation trong `OfflineServer.cpp`:**
+   - Bổ sung `worldTickLoop` chu kỳ **500ms** để cập nhật trạng thái world theo tick, đồng bộ danh sách client/NPC/bot và đóng gói gửi socket.
+   - Dùng `std::mutex` bảo vệ socket gửi/đóng, dữ liệu SQLite và trạng thái world để tránh race condition giữa `acceptLoop`, `clientLoop` và `worldTickLoop`.
+   - Gửi `companion_bots` của nhân vật khi vào bản đồ sau gói `CLIENT_SYNC_END`, đồng thời bổ sung lifecycle: active/inactive, trạng thái đi theo, buff và đánh quái.
 5. **Mở rộng logic Gameplay trong `OfflineServer.cpp`:**
    - Xử lý di chuyển (`c2s_npcwalk`, `c2s_npcrun`) và tự động lưu tọa độ/trạng thái xuống `offline_save.db`.
    - Đọc dữ liệu quái vật/vật phẩm từ `setting.pak` (`KNpcTemplate`, `KItemGenerator`), xử lý đánh quái (`c2s_npcskill`), tính sát thương, cộng kinh nghiệm, lên cấp và rớt đồ (`s2c_objadd`).
 6. **Xây dựng hệ thống 100 World Bots & Chiêu mộ Đồng Hành:**
-   - Tạo bảng `world_bots` trong `offline_save.db` khởi tạo sẵn **100 bot tên tiếng Việt không dấu ngẫu nhiên**, đủ 10 môn phái, 5 hệ ngũ hành, cấp độ tịnh tiến theo người chơi.
+   - Bổ sung bảng `world_bots` trong `offline_save.db`, lưu vị trí bản đồ, tọa độ, tên, giới tính, ngũ hành, môn phái, cấp độ và trạng thái AI.
+   - Khởi tạo sẵn **100 bot tên tiếng Việt không dấu ngẫu nhiên**, đủ 10 môn phái, 5 hệ ngũ hành, cấp độ tịnh tiến theo người chơi.
    - Phân bổ 100 bot rải đều tại thành thị (bày bán, chạy quanh NPC), bãi luyện công và Tống Kim; áp dụng cơ chế lọc tầm nhìn (**AOI**) chỉ gửi gói tin hiển thị cho tối đa 15–20 bot đứng gần màn hình người chơi để không gây giật lag trên máy yếu.
    - Cho phép người chơi chiêu mộ tối đa 3–4 bot từ danh sách 100 bot (bằng Vạn/Xu) làm **Đồng Hành** đi theo tổ đội qua mọi bản đồ, tự động buff hỗ trợ và đánh quái/boss.
 
